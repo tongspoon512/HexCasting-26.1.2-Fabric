@@ -1,6 +1,6 @@
 {
   "name": "hexcasting.entry.interop",
-  "icon": "minecraft:chain",
+  "icon": "minecraft:copper_chain",
   "category": "hexcasting:interop",
   "flag": "hexcasting:any_interop",
   "pages": [

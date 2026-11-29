@@ -315,13 +315,6 @@ public class HexplatRecipes extends PaucalRecipeProvider {
             .unlockedBy("has_item", hasItem(HexBlocks.AMETHYST_DUST_BLOCK))
             .save(this.output, modLoc("amethyst_dust_unpacking").toString());
 
-        // 指南书本体的合成配方（内置书，不依赖 Patchouli）
-        ShapelessRecipeBuilder.shapeless(itemLookup, RecipeCategory.MISC, HexItems.GUIDE_BOOK)
-            .requires(Items.BOOK)
-            .requires(HexItems.AMETHYST_DUST)
-            .unlockedBy("has_item", hasItem(HexItems.AMETHYST_DUST))
-            .save(this.output);
-
         ringAll(RecipeCategory.BUILDING_BLOCKS, HexBlocks.SCROLL_PAPER, 8, Items.PAPER, Items.AMETHYST_SHARD)
             .unlockedBy("has_item", hasItem(Items.AMETHYST_SHARD)).save(this.output);
 

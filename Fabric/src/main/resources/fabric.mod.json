@@ -58,7 +58,8 @@
     "cardinal-components-entity": ">=8.0.0",
     "cardinal-components-item": ">=8.0.0",
     "cardinal-components-block": ">=8.0.0",
-    "cloth-config": ">=26.1.154"
+    "cloth-config": ">=26.1.154",
+    "patchouli": ">=26.1-94"
   },
   "suggests": {
     "modmenu": ">=22.0.0"

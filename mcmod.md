@@ -31,8 +31,8 @@ Hex Casting 是一个「在空气中绘制图案来施法」的魔法模组，�
 - 支持左移/右移、删除、复制、剪切、粘贴（含原样粘贴）、撤销/重做，全部经服务端执行。
 - 放入法杖后左侧出现 160×160 迷你绘咒网格，画完的图案会写入选区，用于在游戏内直接编辑法术程序。
 
-**内置指南书**
-- 不依赖 Patchouli，用原生 GUI 重做双页指南书，内容复用上游书稿（9 分类、90 条目），支持图案页、配方页、图文页与自动换行。
+**指南书（Patchouli）**
+- 教程书由 Patchouli 渲染（与上游一致），内容直接使用上游 `thehexbook` 书稿；`patchouli` 为必需依赖（≥ 26.1-94）。
 
 **个人媒质池（移植自 HexOverpowered）**
 - 玩家新增 `personal_media` / `_max` / `_regen` 三个可同步属性，施法时个人池**优先**被消耗。
@@ -56,7 +56,7 @@ Hex Casting 是一个「在空气中绘制图案来施法」的魔法模组，�
 
 ## 安装
 
-放入 `mods/`，需要 Fabric Loader ≥ 0.20.1、Java 25、Fabric API、Fabric Language Kotlin、Cardinal Components API、Cloth Config。jar 已内嵌 Patchouli / Inline / Trinkets / Paucal 的桩件与剪接台，**不要**再安装同名模组。
+放入 `mods/`，需要 Fabric Loader ≥ 0.20.1、Java 25、Fabric API、Fabric Language Kotlin、Cardinal Components API、Cloth Config 与 **Patchouli ≥ 26.1-94**。jar 已内嵌 Inline / Trinkets / Paucal 的桩件与剪接台，**不要**再单独安装这些同名模组。
 
 ## 鸣谢
 

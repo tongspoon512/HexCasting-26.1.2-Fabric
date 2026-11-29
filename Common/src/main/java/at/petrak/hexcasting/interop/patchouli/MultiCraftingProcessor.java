@@ -9,6 +9,7 @@
 package at.petrak.hexcasting.interop.patchouli;
 
 import at.petrak.hexcasting.api.HexAPI;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -31,10 +32,14 @@ public class MultiCraftingProcessor implements IComponentProcessor {
 
     @Override
     public void setup(Level level, IVariableProvider vars) {
-        List<String> names = vars.get("recipes").asStream().map(IVariable::asString).collect(Collectors.toList());
+        HolderLookup.Provider registries = level.registryAccess();
+        List<String> names = vars.get("recipes", registries).asStream(registries)
+            .map(IVariable::asString).collect(Collectors.toList());
         this.recipes = new ArrayList<>();
         for (String name : names) {
-            CraftingRecipe recipe = PatchouliUtils.getRecipe(RecipeType.CRAFTING, Identifier.withDefaultNamespace(name));
+            // 与 BrainsweepProcessor 同理：条目里可能已经带命名空间
+            Identifier id = Identifier.tryParse(name);
+            CraftingRecipe recipe = id == null ? null : PatchouliUtils.getRecipe(RecipeType.CRAFTING, id);
             if (recipe != null) {
                 recipes.add(recipe);
                 if (shapeless) {
@@ -60,7 +65,8 @@ public class MultiCraftingProcessor implements IComponentProcessor {
         }
         if (key.equals("heading")) {
             if (!hasCustomHeading) {
-                return IVariable.from(PatchouliUtils.getResultItem(recipes.get(0), level).getHoverName());
+                return IVariable.from(PatchouliUtils.getResultItem(recipes.get(0), level).getHoverName(),
+                    level.registryAccess());
             }
             return null;
         }
@@ -72,25 +78,28 @@ public class MultiCraftingProcessor implements IComponentProcessor {
             for (CraftingRecipe recipe : recipes) {
                 if (recipe instanceof ShapedRecipe shaped) {
                     if (shaped.getWidth() < shapedX + 1) {
-                        ingredients.add(PatchouliUtils.EMPTY);
+                        ingredients.add(null);
                     } else {
                         int realIndex = index - (shapedY * (3 - shaped.getWidth()));
                         var list = shaped.getIngredients();
                         ingredients.add(list.size() > realIndex
-                            ? list.get(realIndex).orElse(PatchouliUtils.EMPTY)
-                            : PatchouliUtils.EMPTY);
+                            ? list.get(realIndex).orElse(null)
+                            : null);
                     }
 
                 } else {
                     var list = recipe.placementInfo().ingredients();
-                    ingredients.add(list.size() > index ? list.get(index) : PatchouliUtils.EMPTY);
+                    ingredients.add(list.size() > index ? list.get(index) : null);
                 }
             }
-            return PatchouliUtils.interweaveIngredients(ingredients, longestIngredientSize);
+            return PatchouliUtils.interweaveIngredients(ingredients, longestIngredientSize, level.registryAccess());
         }
         if (key.equals("output")) {
+            var registries = level.registryAccess();
             return IVariable.wrapList(
-                recipes.stream().map(recipe -> PatchouliUtils.getResultItem(recipe, level)).map(IVariable::from).collect(Collectors.toList()));
+                recipes.stream().map(recipe -> PatchouliUtils.getResultItem(recipe, level))
+                    .map(stack -> IVariable.from(stack, registries)).collect(Collectors.toList()),
+                registries);
         }
         if (key.equals("shapeless")) {
             return IVariable.wrap(shapeless);

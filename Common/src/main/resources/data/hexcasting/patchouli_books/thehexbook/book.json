@@ -9,6 +9,7 @@
   "book_texture": "hexcasting:textures/gui/patchi_book.png",
   "filler_texture": "hexcasting:textures/gui/patchi_filler.png",
   "i18n": true,
+  "use_blocky_font": true,
   "macros": {
     "$(thing)": "$(#8d6acc)",
     "$(action)": "$(#fc77be)",

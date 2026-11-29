@@ -22,7 +22,10 @@ dependencies {
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.1'
 
     // paucal is vendored as source (no 26.1 publish)
-    // patchouli, inline, emi are not available for 26.1; stubbed in-project
+    // inline, emi are not available for 26.1; stubbed in-project
+
+    // Patchouli 26.1 已发布；只做编译期依赖，运行时由玩家安装（mod 依赖中声明必需）
+    compileOnly files(rootProject.file('libs/patchouli-fabric-26.1-94.jar'))
 
     compileOnly "mezz.jei:jei-$minecraftVersion-common-api:$jeiVersion"
     // Needed for the 26.1 recipe sync map (the client level no longer exposes recipes).

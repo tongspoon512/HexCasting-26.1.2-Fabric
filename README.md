@@ -25,7 +25,7 @@ Hex Casting 的 **Minecraft 26.1.2（Fabric / NeoForge 双平台）** 移植分�
 | 加载器 | Fabric Loader ≥ 0.20.1；NeoForge ≥ 26.1.2.85 |
 | Java | 25 |
 | 构建 | `:Fabric:build`、`:Fabric:jar`、`:NeoForge:jar` 均通过，产出可安装 jar |
-| 运行验证 | Fabric：已实机进入世界，施法、内联图案、指南书、剪接台、磁带界面均已验证；NeoForge：客户端已启动至主菜单，模组/资源/mixin 加载正常 |
+| 运行验证 | Fabric：已实机进入世界，施法、内联图案、剪接台、磁带界面均已验证；NeoForge：客户端已启动至主菜单，模组/资源/mixin 加载正常（指南书改由 Patchouli 渲染后，两端均需安装 Patchouli ≥ 26.1-94） |
 | Forge（1.20.1） | **已移除**；当前只维护 Fabric 与 NeoForge 两个平台 |
 
 `Common` 为共享源码，`Fabric/build.gradle` 与 `NeoForge/build.gradle` 分别把它并入各自的 `compileJava`，因此 `Common` 不是独立的编译产物。`settings.gradle` 当前纳入 `Common`、`Fabric`、`NeoForge` 三个模块。
@@ -62,30 +62,17 @@ S G S        A = 紫水晶碎片      F = 焦点（hexcasting:focus）
 
 配方、战利品表与配方解锁进度分别位于 `data/hexdebug/recipe/`、`data/hexdebug/loot_table/`、`data/hexdebug/advancement/`。
 
-### 2. 内置指南书（不依赖 Patchouli）
+### 2. 指南书（Patchouli）
 
-26.1 没有可用的 Patchouli，本分支用原生 GUI 重做了一本指南书，**内容直接复用上游书的 JSON 与语言文件**，不另外维护一套文案。
+26.1 的 Patchouli 已发布（`26.1-94`，Fabric / NeoForge 均有构建），本分支的教程书回归上游做法：**由 Patchouli 渲染，内容直接使用上游 `thehexbook` 资源**，不再维护自带 GUI。
 
-- 入口物品：`hexcasting:guide_book`，配方为「书 + 紫水晶粉」（无序合成），也已加入创造模式物品栏。
-- 打开方式：手持右键。尺寸为 512×256 贴图里的 271×180 双页书。
-- 导航：目录 → 分类 → 条目 → 双页翻页；支持鼠标滚轮滚动长页、`<` `>` 翻页、`目录/返回`回到上一级。
-- **书签与搜索**：条目页脚部的 `☆` 收藏当前跨页，`书签` 列表可点击跳转、`×` 删除；`搜索`（或按 `F`）打开全文搜索，匹配条目名、条目 ID 与所有页面正文，支持方向键选择、回车打开以及输入法组字；按 `B` 直接打开书签列表。
-- **阅读位置记忆**：退出书时记录所在条目/分类与跨页，下次打开自动回到原处。书签与位置保存在 `config/hexcasting_guidebook.json`。
-- 内容规模：9 个分类、82 个条目、528 页，全部来自 `assets/hexcasting/patchouli_books/thehexbook/en_us/`。
-- 页型覆盖：`patchouli:text`、`link`、`image`、`spotlight`、`empty`、`crafting`，以及 Hex Casting 自定义的 `pattern`、`manual_pattern`、`manual_pattern_nosig`、`brainsweep`、`crafting_multi`。
-- 文本渲染：支持 `$(br)`/`$(br2)`/`$(p)`/`$(li)`/`$(#rgb)`/`$(0-f)`/`$(o)`/`$(n)`/`$(l:...)`/`$(k:...)`、book.json 自定义宏；**按页面宽度自动换行，超长单词按字符折行**，不会戳出书页。
-- 配方页直接从 jar 内的配方 JSON 读取并画 3×3 网格（26.1 客户端没有完整的 `RecipeManager`，因此不走运行时查询）。
-- 图案页复用现有 `PatternDrawingUtil`，按官方 Patchouli 组件的同一套参数（单元格、描边、点阵）绘制。
+- 依赖：`patchouli` 为**必需**依赖（Fabric 见 `fabric.mod.json`，NeoForge 见 `neoforge.mods.toml`，要求 ≥ `26.1-94`）。
+- 入口：`patchouli:guide_book`，带 `patchouli:book = hexcasting:thehexbook` 组件；配方为「书 + 紫水晶粉」无序合成（`data/hexcasting/recipe/patchi_book.json`），并保留首次 tick 的 advancement 奖励表。
+- 书定义：`data/hexcasting/patchouli_books/thehexbook/book.json`；分类、条目与模板：`assets/hexcasting/patchouli_books/thehexbook/en_us/`。
+- 自定义页型沿用上游的 Patchouli「模板」机制：`hexcasting:pattern`、`manual_pattern`、`manual_pattern_nosig`、`brainsweep`、`crafting_multi`，组件/处理器位于 `Common/src/main/java/at/petrak/hexcasting/interop/patchouli/`。
+- 图案补全的说明文本由 [PatternDocs.kt](Common/src/main/java/at/petrak/hexcasting/client/gui/PatternDocs.kt) 直接读取同一份书 JSON 建索引；换成 Patchouli 界面后，补全里的输入/输出、描述与解锁过滤保持不变。
 
-实现位置：
-
-- [GuideBook.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBook.kt)：书数据加载（分类、条目、宏、图标解析）与全文搜索索引
-- [GuideBookState.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBookState.kt)：书签与上次阅读位置的持久化
-- [GuideBookScreen.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBookScreen.kt)：双页 GUI、导航、各页型渲染
-- [GuideMarkup.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideMarkup.kt)：文本标记解析 + 自动换行 + 链接命中
-- [GuideRecipes.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideRecipes.kt)：配方 JSON 读取
-- [GuideTextures.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideTextures.kt)：按原始 PNG 尺寸做 UV 缩放
-- [ItemGuideBook.java](Common/src/main/java/at/petrak/hexcasting/common/items/ItemGuideBook.java)：入口物品
+与上游 0.11.4 的书的对照结果：分类、模板与 `book.json` 完全一致；条目在上游基础上新增了本分支的新内容（领域、三相、更多 Iota 等），共享条目只新增了 `boolean_plane`、`fall_block` 两个图案页，并把 `numbers.json` 的 `patterns` 由单对象改为数组（Patchouli 的 `asListOrSingleton` 两种写法都兼容）。
 
 ### 3. 内联图案渲染
 
@@ -323,7 +310,7 @@ S G S        A = 紫水晶碎片      F = 焦点（hexcasting:focus）
 
    可选：Create Adapted（26.1.2 移植版，安装后启用 HexCreating 全部联动内容；其 Ponder / Flywheel / Catnip 由 Create 自身以 jarjar 提供）。
 
-> 仓库内以源码形式内嵌了 Patchouli、Inline、Trinkets、Paucal 等依赖的桩件，**不要**再安装真实的同名模组，否则会出现同名类冲突。指南书已由模组自带 GUI 实现，不需要安装 Patchouli。剪接台已并入本 jar，也不需要单独安装 HexDebug。
+> 仓库内以源码形式内嵌了 Inline、Trinkets、Paucal 等依赖的桩件，**不要**再单独安装这些同名模组，否则会出现同名类冲突。**Patchouli 不再内嵌**：它是必需依赖，必须安装真实的 Patchouli（≥ 26.1-94，Fabric / NeoForge 对应版本），否则本模组不会加载。剪接台已并入本 jar，也不需要单独安装 HexDebug。
 
 ## 构建
 
@@ -394,8 +381,8 @@ hexparse/  HexParse 文本法术文档（连锁挖掘等）与项目架构表
 
 - **剪接台**：仅移植到 P2 阶段——列表编辑与迷你法杖网格可用，但**还不能在剪接台直接施法**（P3 未实现），因此介质槽目前不参与任何逻辑，也不会消耗介质。未移植 Enlightened 剪接台、调试杖、Focus Holder 与调试器（DAP）等功能。
 - **拖延**：延迟任务只存在于内存，不随存档持久化；服务器重启或重置时队列被清空，玩家离线时待执行任务也不会保留。
-- **指南书**：未做已读进度与进度（advancement）锁定；`spotlight` 页不显示合成来源；若某条配方在 26.1 移植中缺失（如 `amethyst_dust_packing`），对应页只显示文字不显示网格。
-- **Patchouli**：没有 26.1 版本，仓库内以源码形式内嵌 API 桩件；书内容改由内置 GUI 读取，不再需要 Patchouli 运行时。
+- **指南书**：由 Patchouli 渲染，已读进度、advancement 锁定、配方页与 `spotlight` 页均沿用 Patchouli 的行为；若某条配方在 26.1 移植中缺失（如 `amethyst_dust_packing`），对应页只显示文字不显示网格。
+- **Patchouli**：26.1 已发布（`26.1-94`），为必需依赖；本仓库不再内嵌 Patchouli API 桩件。
 - **Inline**：仅实现了图案内联，其余 Inline 功能（物品/实体/头像匹配、尺寸修饰、叠加渲染）未实现；世界空间文本（告示牌、名字标签等）会显示占位符。
 - **Trinkets**：未移植，`dev/emi/trinkets` 为桩件，饰品渲染器是空实现（功能可用，视觉不显示）。
 - **Pehkui**：Fabric 侧使用 [Pehkui Rebuilt](https://github.com/wuhenqiubai/Pehkui-Rebuilt)（mod id 仍为 `pehkui`，支持 26.1.2）；安装后自动启用缩放图案，未安装时不注册。

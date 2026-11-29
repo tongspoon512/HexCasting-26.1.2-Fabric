@@ -4,7 +4,6 @@ import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.item.IotaHolderItem;
 import at.petrak.hexcasting.api.mod.HexConfig;
 import at.petrak.hexcasting.api.utils.NBTHelper;
-import at.petrak.hexcasting.client.guidebook.GuideBookScreen;
 import at.petrak.hexcasting.client.gui.GridSpacingScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -28,10 +27,6 @@ import java.util.List;
  */
 public final class ClientItemHooks {
     private ClientItemHooks() {
-    }
-
-    public static void openGuideBook() {
-        Minecraft.getInstance().setScreen(new GuideBookScreen());
     }
 
     public static void openGridSpacing() {

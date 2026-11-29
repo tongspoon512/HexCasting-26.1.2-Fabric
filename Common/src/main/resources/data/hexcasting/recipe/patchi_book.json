@@ -6,6 +6,10 @@
     "hexcasting:amethyst_dust"
   ],
   "result": {
-    "id": "hexcasting:guide_book"
+    "id": "patchouli:guide_book",
+    "count": 1,
+    "components": {
+      "patchouli:book": "hexcasting:thehexbook"
+    }
   }
 }

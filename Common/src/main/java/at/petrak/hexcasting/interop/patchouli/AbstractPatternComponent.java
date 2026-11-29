@@ -6,6 +6,7 @@ import at.petrak.hexcasting.client.render.PatternRenderer;
 import at.petrak.hexcasting.client.render.PatternSettings;
 import at.petrak.hexcasting.interop.utils.PatternDrawingUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.HolderLookup;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IVariable;
@@ -31,12 +32,12 @@ abstract public class AbstractPatternComponent implements ICustomComponent {
         this.y = y == -1 ? 70 : y;
     }
 
-    public abstract List<HexPattern> getPatterns(UnaryOperator<IVariable> lookup);
+    public abstract List<HexPattern> getPatterns(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries);
 
     public abstract boolean showStrokeOrder();
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
         // want to position x: [0, 116], y: [16, 80]
         int cols = (int)Math.ceil(Math.sqrt(patterns.size()));
         int rows = (int)Math.ceil(patterns.size()/(double)cols);
@@ -70,8 +71,8 @@ abstract public class AbstractPatternComponent implements ICustomComponent {
     }
 
     @Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup) {
-        this.patterns = this.getPatterns(lookup);
+    public void onVariablesAvailable(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries) {
+        this.patterns = this.getPatterns(lookup, registries);
     }
 
     // used for deserialization from patchi

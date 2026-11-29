@@ -93,6 +93,9 @@ dependencies {
     // 配置界面（AutoConfig）
     implementation "me.shedaniel.cloth:cloth-config-neoforge:$clothConfigVersion"
 
+    // Patchouli（指南书）：26.1 已发布，运行时必需
+    compileOnly files(rootProject.file('libs/patchouli-neoforge-26.1-94.jar'))
+
     // Create（可选软依赖）：hexcreating 内容只在 Create 存在时注册。
     // 实例中的 NeoForge 版 Create Adapted 使用上游包名 com.simibubi.create，Ponder 为 net.createmod.ponder。
     def createNeoForgeJar = file(findProperty('createNeoForgeJar')
@@ -119,11 +122,7 @@ sourceSets {
 }
 
 processResources {
-    from(project(":Common").sourceSets.main.resources) {
-        // patchouli 未安装时这张表会因 set_nbt / patchouli:guide_book 解析失败；
-        // NeoForge 侧改用 data/hexcasting/loot_table 下带 neoforge:conditions 的副本。
-        exclude 'data/hexcasting/loot_table/grant_patchi_book.json'
-    }
+    from(project(":Common").sourceSets.main.resources)
     // 26.1 的 datagen 产物（advancement/recipe/loot_table/tags）与平台无关。离线环境无法运行
     // NeoForge datagen，这里复用 Fabric 生成物，并剔除 Create 与 fabric 条件相关条目。
     from('../Fabric/src/generated/resources') {

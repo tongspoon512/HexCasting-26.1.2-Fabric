@@ -25,7 +25,7 @@ On top of that, this branch also ports [HexDebug](https://github.com/object-Obje
 | Loader | Fabric Loader ≥ 0.20.1; NeoForge ≥ 26.1.2.85 |
 | Java | 25 |
 | Build | `:Fabric:build`, `:Fabric:jar` and `:NeoForge:jar` all pass and produce installable jars |
-| Runtime verification | Fabric: client launched into a world; casting, inline patterns, the guide book, the splicing table and the cassette screen verified in game. NeoForge: client reaches the main menu with mods, resources and mixins loading cleanly |
+| Runtime verification | Fabric: client launched into a world; casting, inline patterns, the splicing table and the cassette screen verified in game. NeoForge: client reaches the main menu with mods, resources and mixins loading cleanly (the guide book is now rendered by Patchouli, so both platforms need Patchouli ≥ 26.1-94) |
 | Forge (1.20.1) | **Removed**; only Fabric and NeoForge are maintained |
 
 `Common` is shared source merged into both `Fabric`'s and `NeoForge`'s `compileJava`, so it is not a standalone artifact. `settings.gradle` currently includes `Common`, `Fabric` and `NeoForge`.
@@ -62,30 +62,17 @@ S G S        A = amethyst shard      F = focus (hexcasting:focus)
 
 Recipe, loot table and recipe-unlock advancement live under `data/hexdebug/recipe/`, `data/hexdebug/loot_table/`, `data/hexdebug/advancement/`.
 
-### 2. Built-in guide book (no Patchouli)
+### 2. Guide book (Patchouli)
 
-Patchouli is not available for 26.1, so this branch reimplements the book as a native GUI that **reads the upstream book's JSON and language files directly**, instead of maintaining a second copy of the text.
+Patchouli now has a 26.1 release (`26.1-94`, for both Fabric and NeoForge), so the book follows upstream again: **Patchouli renders it, and the content is the upstream `thehexbook` resource set** — this branch no longer ships its own GUI.
 
-- Entry item: `hexcasting:guide_book`, shapeless recipe "book + amethyst dust", also in the creative tab.
-- Open with right-click. The 271×180 two-page book is taken from a 512×256 texture.
-- Navigation: contents → category → entry → two-page spreads; scroll wheel for long pages, `<` `>` to flip, `Contents/Back` to go up.
-- **Bookmarks and search**: the `☆` in an entry's footer bookmarks the current spread; the `Bookmarks` list jumps on click and removes with `×`. `Search` (or press `F`) searches entry names, entry IDs and all page text, with arrow-key selection, Enter to open, and IME composition support; `B` opens the bookmark list directly.
-- **Last position memory**: on close the book stores the current entry/category and spread, and returns there next time. Bookmarks and position live in `config/hexcasting_guidebook.json`.
-- Content: 9 categories, 82 entries, 528 pages, all from `assets/hexcasting/patchouli_books/thehexbook/en_us/`.
-- Page types: `patchouli:text`, `link`, `image`, `spotlight`, `empty`, `crafting`, plus Hex Casting's `pattern`, `manual_pattern`, `manual_pattern_nosig`, `brainsweep`, `crafting_multi`.
-- Text rendering: `$(br)`/`$(br2)`/`$(p)`/`$(li)`/`$(#rgb)`/`$(0-f)`/`$(o)`/`$(n)`/`$(l:...)`/`$(k:...)` and book.json macros; **wrapping follows the page width and long words are broken per character**, so nothing spills off the page.
-- Recipe pages draw a 3×3 grid straight from the JSON inside the jar (26.1 has no complete client-side `RecipeManager`, so no runtime lookup is used).
-- Pattern pages reuse `PatternDrawingUtil` with the same parameters as the official Patchouli component (cells, strokes, dots).
+- Dependency: `patchouli` is **required** (see `fabric.mod.json` / `neoforge.mods.toml`, ≥ `26.1-94`).
+- Entry: `patchouli:guide_book` carrying `patchouli:book = hexcasting:thehexbook`; crafted shapelessly from "book + amethyst dust" (`data/hexcasting/recipe/patchi_book.json`), with the first-tick advancement reward kept as well.
+- Book definition: `data/hexcasting/patchouli_books/thehexbook/book.json`; categories, entries and templates: `assets/hexcasting/patchouli_books/thehexbook/en_us/`.
+- Custom page types still use upstream's Patchouli template mechanism: `hexcasting:pattern`, `manual_pattern`, `manual_pattern_nosig`, `brainsweep`, `crafting_multi`; their components/processors live in `Common/src/main/java/at/petrak/hexcasting/interop/patchouli/`.
+- The pattern-completion docs are still indexed by [PatternDocs.kt](Common/src/main/java/at/petrak/hexcasting/client/gui/PatternDocs.kt) directly from the same book JSON, so args/descriptions and advancement filtering are unchanged after the switch.
 
-Implementation:
-
-- [GuideBook.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBook.kt): book data loading (categories, entries, macros, icon parsing) and the full-text search index
-- [GuideBookState.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBookState.kt): bookmark and last-position persistence
-- [GuideBookScreen.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideBookScreen.kt): two-page GUI, navigation, per-page-type rendering
-- [GuideMarkup.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideMarkup.kt): markup parsing + wrapping + link hit boxes
-- [GuideRecipes.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideRecipes.kt): recipe JSON reading
-- [GuideTextures.kt](Common/src/main/java/at/petrak/hexcasting/client/guidebook/GuideTextures.kt): UV scaling from the original PNG size
-- [ItemGuideBook.java](Common/src/main/java/at/petrak/hexcasting/common/items/ItemGuideBook.java): entry item
+Compared with the upstream 0.11.4 book: categories, templates and `book.json` are identical; entries only add this branch's new content (domains, Three Suns, extra Iota pages, …). Of the shared entries only `boolean_plane` and `fall_block` pattern pages were appended, and `numbers.json` now uses an array for `patterns` (Patchouli's `asListOrSingleton` accepts both).
 
 ### 3. Inline pattern rendering
 
@@ -323,7 +310,7 @@ Implementation: [HexCreatingCompat.java](Fabric/src/main/java/pub/pigeon/yggdyy/
 
    Optional: Create Adapted (the 26.1.2 port — enables all HexCreating content; Ponder / Flywheel / Catnip come from Create's own jarjar).
 
-> Patchouli, Inline, Trinkets, Paucal and other dependencies are vendored as stubs in source form — **do not** install real mods with the same names, or you will get duplicate-class conflicts. The guide book is implemented by this mod's own GUI and does not need Patchouli. The splicing table is merged into this jar and does not need HexDebug.
+> Inline, Trinkets, Paucal and other dependencies are vendored as stubs in source form — **do not** install real mods with those names, or you will get duplicate-class conflicts. **Patchouli is no longer vendored**: it is a required dependency, so install the real Patchouli (≥ 26.1-94, matching your loader) or this mod will not load. The splicing table is merged into this jar and does not need HexDebug.
 
 ## Building
 
@@ -394,8 +381,8 @@ The main gaps that were bridged, for future maintenance:
 
 - **Splicing table**: ported only to P2 — list editing and the mini staff grid work, but **you cannot cast directly at the table** (P3 is not implemented), so the media slot currently does nothing and consumes no media. Enlightened splicing table, debug wand, Focus Holder and the debugger (DAP) are not ported.
 - **Procrastination**: delayed tasks are in-memory only and are cleared on server restart/reset; pending tasks are not kept while a player is offline.
-- **Guide book**: no read progress or advancement locking; `spotlight` pages do not show crafting sources; if a recipe is missing in the 26.1 port (e.g. `amethyst_dust_packing`), that page shows text without a grid.
-- **Patchouli**: no 26.1 version; the API is vendored as source stubs. Book content is read by the built-in GUI and no Patchouli runtime is needed.
+- **Guide book**: rendered by Patchouli; read progress, advancement locks, recipe pages and `spotlight` pages follow Patchouli's behaviour. If a recipe is missing in the 26.1 port (e.g. `amethyst_dust_packing`), that page shows text without a grid.
+- **Patchouli**: released for 26.1 (`26.1-94`) and required; the Patchouli API stubs are no longer vendored.
 - **Inline**: only pattern inlining is implemented; other Inline features (item/entity/avatar matching, size modifiers, overlay rendering) are missing, and world-space text (signs, name tags, etc.) shows placeholders.
 - **Trinkets**: not ported; `dev/emi/trinkets` are stubs and the trinket renderer is an empty implementation (functionality works, visuals do not show).
 - **Pehkui**: Fabric uses [Pehkui Rebuilt](https://github.com/wuhenqiubai/Pehkui-Rebuilt) (mod id is still `pehkui`, supports 26.1.2); scaling patterns are enabled automatically when it is installed and are not registered otherwise.

@@ -70,8 +70,10 @@ dependencies {
     compileOnly project(":Common")
 
     // paucal is vendored as source
-    // patchouli is not available for 26.1 (guide book stubbed)
     // inline is not available for 26.1 (text API stubbed)
+
+    // Patchouli 26.1（指南书）：编译期依赖，运行时由玩家安装
+    compileOnly files(rootProject.file('libs/patchouli-fabric-26.1-94.jar'))
 
     // MoreIotas: 矩阵运算（EJML，jar-in-jar 打包）
     implementation "org.ejml:ejml-simple:$ejmlVersion"

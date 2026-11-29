@@ -46,6 +46,13 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.hexcasting]]
+modId="patchouli"
+type="required"
+versionRange="[26.1-94,26.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.hexcasting]]
 modId="create"
 type="optional"
 versionRange="[6.0,)"

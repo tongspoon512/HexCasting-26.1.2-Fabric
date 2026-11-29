@@ -3,6 +3,7 @@ package at.petrak.hexcasting.interop.patchouli;
 import com.google.gson.annotations.SerializedName;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
@@ -21,6 +22,8 @@ public class CustomComponentTooltip implements ICustomComponent {
     transient IVariable tooltipVar;
     transient List<Component> tooltip;
 
+    transient HolderLookup.Provider registries;
+
     transient int x, y;
 
     @Override
@@ -28,20 +31,23 @@ public class CustomComponentTooltip implements ICustomComponent {
         x = componentX;
         y = componentY;
         tooltip = new ArrayList<>();
-        for (IVariable s : tooltipVar.asListOrSingleton()) {
-            tooltip.add(s.as(Component.class));
+        if (tooltipVar != null) {
+            for (IVariable s : tooltipVar.asListOrSingleton(registries)) {
+                tooltip.add(s.as(Component.class));
+            }
         }
     }
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
         if (context.isAreaHovered(mouseX, mouseY, x, y, width, height)) {
             context.setHoverTooltipComponents(tooltip);
         }
     }
 
     @Override
-    public void onVariablesAvailable(UnaryOperator<IVariable> lookup) {
+    public void onVariablesAvailable(UnaryOperator<IVariable> lookup, HolderLookup.Provider registries) {
+        this.registries = registries;
         tooltipVar = lookup.apply(tooltipReference);
     }
 }

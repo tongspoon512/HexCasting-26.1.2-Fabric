@@ -5,6 +5,7 @@ import at.petrak.hexcasting.common.items.magic.ItemMediaBattery;
 import at.petrak.hexcasting.common.lib.HexItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import vazkii.patchouli.api.IVariable;
 
@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * > no this is a "literally copy these files/parts of file into your mod"
@@ -32,10 +31,8 @@ import java.util.stream.Stream;
  * -- Hubry Vazcord
  */
 public class PatchouliUtils {
-    /**
-     * Placeholder for a slotted ingredient that the recipe doesn't actually use.
-     */
-    public static final Ingredient EMPTY = Ingredient.of(Stream.<ItemLike>empty());
+    // 26.1 的 Ingredient.of(Stream) 不允许空集合（"Ingredients can't be empty"），
+    // 未使用的槽位统一用 null 占位，interweaveIngredients 会把 null 当成空槽。
 
     @SuppressWarnings("unchecked")
     public static <T extends Recipe<?>> T getRecipe(RecipeType<T> type, Identifier id) {
@@ -45,12 +42,21 @@ public class PatchouliUtils {
         }
         // 26.1 no longer ships the full recipe list to the client; only the integrated server's
         // RecipeManager can still be enumerated.
-        if (!(Minecraft.getInstance().level.recipeAccess() instanceof RecipeManager manager)) {
+        if (Minecraft.getInstance().level.recipeAccess() instanceof RecipeManager manager) {
+            for (var holder : manager.getRecipes()) {
+                if (holder.id().identifier().equals(id) && holder.value().getType().equals(type)) {
+                    return (T) holder.value();
+                }
+            }
             return null;
         }
-        for (var holder : manager.getRecipes()) {
-            if (holder.id().identifier().equals(id) && holder.value().getType().equals(type)) {
-                return (T) holder.value();
+        // 单人游戏：客户端自身的 recipeAccess 只是同步后的显示数据，但内置服务器仍持有完整配方表
+        var server = Minecraft.getInstance().getSingleplayerServer();
+        if (server != null) {
+            for (var holder : server.getRecipeManager().getRecipes()) {
+                if (holder.id().identifier().equals(id) && holder.value().getType().equals(type)) {
+                    return (T) holder.value();
+                }
             }
         }
         return null;
@@ -73,10 +79,11 @@ public class PatchouliUtils {
      * @param longestIngredientSize Longest ingredient in the entire recipe
      * @return Serialized Patchouli ingredient string
      */
-    public static IVariable interweaveIngredients(List<Ingredient> ingredients, int longestIngredientSize) {
-        if (ingredients.size() == 1) {
-            return IVariable.wrapList(itemStacks(ingredients.get(0)).stream().map(IVariable::from).collect(
-                Collectors.toList()));
+    public static IVariable interweaveIngredients(List<Ingredient> ingredients, int longestIngredientSize,
+        HolderLookup.Provider registries) {
+        if (ingredients.size() == 1 && ingredients.get(0) != null) {
+            return IVariable.wrapList(itemStacks(ingredients.get(0)).stream()
+                .map(stack -> IVariable.from(stack, registries)).collect(Collectors.toList()), registries);
         }
 
         ItemStack[] empty = {ItemStack.EMPTY};
@@ -91,18 +98,18 @@ public class PatchouliUtils {
         List<IVariable> list = new ArrayList<>(stacks.size() * longestIngredientSize);
         for (int i = 0; i < longestIngredientSize; i++) {
             for (ItemStack[] stack : stacks) {
-                list.add(IVariable.from(stack[i % stack.length]));
+                list.add(IVariable.from(stack[i % stack.length], registries));
             }
         }
-        return IVariable.wrapList(list);
+        return IVariable.wrapList(list, registries);
     }
 
     /**
      * Overload of the method above that uses the provided list's longest ingredient size.
      */
-    public static IVariable interweaveIngredients(List<Ingredient> ingredients) {
+    public static IVariable interweaveIngredients(List<Ingredient> ingredients, HolderLookup.Provider registries) {
         return interweaveIngredients(ingredients,
-            ingredients.stream().mapToInt(ingr -> (int) ingr.items().count()).max().orElse(1));
+            ingredients.stream().mapToInt(ingr -> (int) ingr.items().count()).max().orElse(1), registries);
     }
 
     private static List<ItemStack> itemStacks(Ingredient ingredient) {

@@ -4,7 +4,6 @@ import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.api.casting.ActionRegistryEntry;
 import at.petrak.hexcasting.api.mod.HexTags;
-import at.petrak.hexcasting.common.items.ItemGuideBook;
 import at.petrak.hexcasting.common.items.ItemJewelerHammer;
 import at.petrak.hexcasting.common.items.ItemLens;
 import at.petrak.hexcasting.common.items.ItemLoreFragment;
@@ -52,9 +51,6 @@ public class HexItems {
 
     public static final Item AMETHYST_DUST = make("amethyst_dust", new Item(props().setId(itemKey("amethyst_dust"))));
     public static final Item CHARGED_AMETHYST = make("charged_amethyst", new Item(props().setId(itemKey("charged_amethyst"))));
-
-    public static final ItemGuideBook GUIDE_BOOK = make("guide_book",
-        new ItemGuideBook(unstackable().setId(itemKey("guide_book"))));
 
     public static final Item QUENCHED_SHARD = make("quenched_allay_shard", new Item(props().rarity(Rarity.UNCOMMON).setId(itemKey("quenched_allay_shard"))));
 

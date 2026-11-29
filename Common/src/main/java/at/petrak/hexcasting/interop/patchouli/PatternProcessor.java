@@ -12,10 +12,11 @@ public class PatternProcessor implements IComponentProcessor {
 
     @Override
     public void setup(Level level, IVariableProvider vars) {
+        var registries = level.registryAccess();
         if (vars.has("header")) {
-            translationKey = vars.get("header").asString();
+            translationKey = vars.get("header", registries).asString();
         } else {
-            IVariable key = vars.get("op_id");
+            IVariable key = vars.get("op_id", registries);
             String opName = key.asString();
 
             String prefix = "hexcasting.action.";
@@ -23,9 +24,9 @@ public class PatternProcessor implements IComponentProcessor {
             translationKey = prefix + (hasOverride ? "book." : "") + opName;
         }
 
-        if (vars.has("input") && !vars.get("input").asString().isEmpty())
+        if (vars.has("input") && !vars.get("input", registries).asString().isEmpty())
             hasArgs = true;
-        else if (vars.has("output") && !vars.get("output").asString().isEmpty())
+        else if (vars.has("output") && !vars.get("output", registries).asString().isEmpty())
             hasArgs = true;
     }
 

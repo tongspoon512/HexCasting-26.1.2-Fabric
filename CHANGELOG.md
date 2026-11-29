@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_34` - 2026-11-29
+
+### Changed
+
+- 移除自制教程书（`GuideBook`/`GuideBookScreen`/`GuideBookState`/`GuideMarkup`/`GuideRecipes`/`GuideTextures`、`ItemGuideBook`、`guide_book` 物品与配方），改为与上游一致的 Patchouli 指南书：`patchouli:guide_book` + `patchouli:book = hexcasting:thehexbook` 数据组件；配方与首次进入奖励改用 26.1 的 `recipe/`、`advancement/`、`loot_table/` 目录与组件语法。
+- Patchouli 26.1 由可选改为**必需**依赖：`fabric.mod.json` 声明 `patchouli >= 26.1-94`，`neoforge.mods.toml` 声明 `[26.1-94,26.2)`；构建改用 `libs/` 下的 Patchouli jar 作 `compileOnly`，不再内置 API 桩件。
+- `client/gui/PatternDocs.kt` 改为直接读取 `patchouli_books/thehexbook/en_us/entries` 下的 JSON 获取图案文档、解锁状态与参数格式，不再依赖自制书的 `GuideBookState`。
+- `interop/patchouli` 组件适配 26.1 API：`extractRenderState(GuiGraphicsExtractor, IComponentRenderContext, float, int, int)`、`onVariablesAvailable(UnaryOperator<IVariable>, HolderLookup.Provider)`、`IVariable.from/wrapList/asListOrSingleton(registries)`；配方页在单人游戏下回退到内置服务器的 `RecipeManager`。
+
+### Fixed
+
+- 修复指南书整本加载失败后内容为空：书内 `icon`/`item` 仍是旧版 NBT 语法 `ns:item{...}`，26.1 需改为物品参数语法 `ns:item[组件=值]`；药水改用 `minecraft:potion_contents`，电池/古卷轴/神器改用 `minecraft:custom_data`，调试用解锁器名称改用 `minecraft:custom_name`。
+- 修复书分类与条目图标报「未知的物品 minecraft:chain」：26.1 已将 `chain` 改名为 `copper_chain`。
+- 修复书中章节名不显示：Patchouli 26.1 在 `use_blocky_font=false`（默认）时会给书名/条目名套 `minecraft:uniform` 字体，而该字体在 26.1 无中文字形；`book.json` 显式设置 `"use_blocky_font": true`。
+- 修复 `PatchouliUtils` 静态初始化抛 `UnsupportedOperationException: Ingredients can't be empty`（`Ingredient.of(Stream.empty())`）导致进入世界后崩溃：删除空配方占位，空槽位改用 `null`，`interweaveIngredients` 仅在单元素非空时直接返回。
+- 修复 `BrainsweepProcessor`/`MultiCraftingProcessor` 把完整配方 ID 当路径拼接导致的 `Non [a-z0-9/._-] character in path of location`，改用 `Identifier.tryParse`。
+
 ## `0.11.4-build_33` - 2026-11-28
 
 ### Added
