@@ -4,7 +4,7 @@
   "icon": "minecraft:wither_skeleton_skull",
   "advancement": "hexcasting:enlightenment",
   "sortnum": 0,
-  "entry_color": "54398a",
+  "entry_color": "-ABC676",
   "pages": [
     {
       "type": "patchouli:text",

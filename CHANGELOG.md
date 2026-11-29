@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_35` - 2026-11-29
+
+### Changed
+
+- 将「无为转变」（`hexcasting:life/idle_transfiguration`）改为卓越法术：图案改为 `east,wawqwawwwdwdwawaw`（起始方向固定向东），加入 `requires_enlightenment` / `can_start_enlighten` 标签，教程书条目从「法术」移至「图案 → 卓越法术」。
+
+### Fixed
+
+- 修复 Patchouli 26.1 指南书中带 `entry_color` 的条目名不可见：26.1 的 `BookEntry` 直接执行 `Integer.parseInt(entry_color, 16)` 赋值，6 位 RGB 会被解析成 alpha=0 的透明色，8 位 ARGB 又会超出 int 范围抛 `NumberFormatException`（整本书加载失败）。改用有符号 32 位十六进制 `"-ABC676"`（等价 0xFF54398A）恢复原紫色，涉及「卓伟之作」8 个条目、咒法学「事故 II」、图案「阿卡夏图案」「法术环」。
+- NeoForge 实例的 `patchouli-client.toml` 保持默认 `textOverflowMode = "RESIZE"`（`OVERFLOW`/`TRUNCATE` 均不适用）。
+
 ## `0.11.4-build_34` - 2026-11-29
 
 ### Changed

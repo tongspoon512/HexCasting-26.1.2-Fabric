@@ -15,6 +15,7 @@
     "hexcasting:potion/night_vision",
     "hexcasting:potion/absorption",
     "hexcasting:potion/haste",
-    "hexcasting:potion/strength"
+    "hexcasting:potion/strength",
+    "hexcasting:life/idle_transfiguration"
   ]
 }

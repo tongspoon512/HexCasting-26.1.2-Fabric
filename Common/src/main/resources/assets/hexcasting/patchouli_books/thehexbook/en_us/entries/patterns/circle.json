@@ -4,7 +4,7 @@
   "icon": "hexcasting:impetus/empty",
   "sortnum": 14,
   "advancement": "hexcasting:enlightenment",
-  "entry_color": "54398a",
+  "entry_color": "-ABC676",
   "pages": [
     {
       "type": "patchouli:text",
