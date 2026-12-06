@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -19,6 +20,10 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(ClientLevel.class)
 public abstract class MixinClientLevel {
+
+    // 粒子 tick 时避免反复克隆 Direction 数组
+    @Unique
+    private static final Direction[] DIRECTIONS = Direction.values();
 
     @Inject(method = "doAnimateTick",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;animateTick" +
@@ -32,7 +37,7 @@ public abstract class MixinClientLevel {
         if (state.is(Blocks.BUDDING_AMETHYST)) {
             ParticleOptions options = new ConjureParticleOptions(0x8932b8);
             Vec3 center = Vec3.atCenterOf(pos);
-            for (Direction direction : Direction.values()) {
+            for (Direction direction : DIRECTIONS) {
                 int dX = direction.getStepX();
                 int dY = direction.getStepY();
                 int dZ = direction.getStepZ();

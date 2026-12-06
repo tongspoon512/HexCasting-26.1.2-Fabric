@@ -152,6 +152,14 @@ object AreaField {
         return this.domains.values.firstOrNull { it.level === level && it.shape.contains(point) }
     }
 
+    /** 该玩家拥有的、包含指定点的领域；用于把领域视为玩家的额外施法范围。 */
+    fun findOwnedContaining(level: ServerLevel, ownerId: UUID, point: Vec3): DomainInstance? {
+        this.ensureLoaded(level)
+        return this.domains.values.firstOrNull {
+            it.level === level && it.ownerId == ownerId && it.shape.contains(point)
+        }
+    }
+
     fun remove(id: UUID) {
         val domain = this.domains.remove(id) ?: return
         domain.mediaSource?.onDomainClosed()

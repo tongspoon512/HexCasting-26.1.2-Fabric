@@ -19,10 +19,12 @@ import at.petrak.hexcasting.api.utils.MediaHelper;
 import at.petrak.hexcasting.common.lib.HexAttributes;
 import at.petrak.hexcasting.common.lib.HexDamageTypes;
 import at.petrak.hexcasting.common.lib.HexItems;
+import at.petrak.hexcasting.common.casting.actions.spells.domain.AreaField;
 import at.petrak.hexcasting.common.misc.HexDamageSources;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.Identifier;
@@ -135,6 +137,12 @@ public abstract class PlayerBasedCastEnv extends CastingEnvironment {
                 // adding 0.00000000001 to avoid machine precision errors at specific angles
                 && vec.distanceToSqr(sentinel.position()) <= sentinelRadius * sentinelRadius + 0.00000000001
         ) {
+            return true;
+        }
+
+        // 玩家自己创建的领域视为额外施法范围
+        if (this.caster.level() instanceof ServerLevel serverLevel
+            && AreaField.INSTANCE.findOwnedContaining(serverLevel, this.caster.getUUID(), vec) != null) {
             return true;
         }
 

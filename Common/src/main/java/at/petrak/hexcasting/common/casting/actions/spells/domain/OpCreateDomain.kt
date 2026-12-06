@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.phys.Vec3
 import kotlin.math.ceil
+import kotlin.math.floor
 
 /**
  * 生得领域的四种生成图案。
@@ -45,7 +46,11 @@ class OpCreateDomain(private val kind: AreaKind) : SpellAction {
                 }
                 AreaShape.sphere(center, radius)
             }
-            AreaKind.CUBOID -> AreaShape.cuboid(args.getVec3(0, this.argc), args.getVec3(1, this.argc))
+            AreaKind.CUBOID -> {
+                // 跨度不足 1 格的轴对齐到 1 格方块范围，允许长/宽/高为 1 格的薄片领域
+                val (low, high) = blockSpan(args.getVec3(0, this.argc), args.getVec3(1, this.argc))
+                AreaShape.cuboid(low, high)
+            }
         }
         // 火/风领域向下延伸到固体方块，并取最高的延伸点作为统一底面
         val shape = when (this.kind) {
@@ -98,6 +103,27 @@ class OpCreateDomain(private val kind: AreaKind) : SpellAction {
 
         /** 向下探测的步长。 */
         private const val GROUND_STEP = 0.25
+
+        /**
+         * 把地之领域的两个对角向量规范为方块网格范围：
+         * 任一轴跨度不足 1 格时，该轴对齐到覆盖 1 格方块的范围。
+         */
+        private fun blockSpan(a: Vec3, b: Vec3): Pair<Vec3, Vec3> {
+            fun axis(low: Double, high: Double): Pair<Double, Double> {
+                val lo = minOf(low, high)
+                val hi = maxOf(low, high)
+                if (hi - lo >= 1.0) {
+                    return lo to hi
+                }
+                val start = floor(lo)
+                return start to start + 1.0
+            }
+
+            val (minX, maxX) = axis(a.x, b.x)
+            val (minY, maxY) = axis(a.y, b.y)
+            val (minZ, maxZ) = axis(a.z, b.z)
+            return Vec3(minX, minY, minZ) to Vec3(maxX, maxY, maxZ)
+        }
 
         /**
          * 从每个轮廓顶点沿领域延伸方向向下探测固体方块；

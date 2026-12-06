@@ -28,6 +28,9 @@ import net.minecraft.world.level.material.MapColor;
 import java.util.function.UnaryOperator;
 
 public class ScryingLensOverlays {
+    // Direction.values() 每次调用都会克隆数组，渲染路径上缓存一份
+    private static final Direction[] DIRECTIONS = Direction.values();
+
     public static void addScryingLensStuff() {
         ScryingLensOverlayRegistry.addPredicateDisplayer(
             (state, pos, observer, world, direction) -> state.getBlock() instanceof BlockAbstractImpetus,
@@ -109,7 +112,7 @@ public class ScryingLensOverlays {
                 if (state.getBlock() instanceof RedStoneWireBlock) {
                     signalStrength = state.getValue(RedStoneWireBlock.POWER);
                 } else {
-                    for (Direction dir : Direction.values()) {
+                    for (Direction dir : DIRECTIONS) {
                         signalStrength = Math.max(signalStrength, state.getSignal(world, pos, dir));
                     }
                 }

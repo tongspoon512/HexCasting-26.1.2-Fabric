@@ -28,13 +28,17 @@ public interface AkashicFloodfiller {
         todo.add(start);
         var skippedBlocks = new HashSet<BlockPos>();
 
+        // 避免在最内层 BFS 循环里反复克隆 Direction 数组与重复计算半径平方
+        var directions = Direction.values();
+        var maxRangeSq = maxRange * maxRange;
+
         while (!todo.isEmpty()) {
             var here = todo.remove();
 
-            for (var dir : Direction.values()) {
+            for (var dir : directions) {
                 var neighbor = here.relative(dir);
 
-                if (neighbor.distSqr(start) > maxRange * maxRange)
+                if (neighbor.distSqr(start) > maxRangeSq)
                     continue;
 
                 if (seenBlocks.add(neighbor)) {

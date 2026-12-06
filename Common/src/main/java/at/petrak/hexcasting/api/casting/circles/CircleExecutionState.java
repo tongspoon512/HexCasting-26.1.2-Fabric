@@ -269,7 +269,9 @@ public class CircleExecutionState {
         var ctrl = executor.acceptControlFlow(this.currentImage, env, this.enteredFrom, this.currentPos,
             executorBlockState, world);
 
-        if (env.getImpetus() == null)
+        // 同一 tick 内 impetus 不会改变，缓存这次查找，避免下方重复 getBlockEntity
+        var impetusEntity = env.getImpetus();
+        if (impetusEntity == null)
             return false; //the impetus got removed during the cast and no longer exists in the world. stop casting
 
         if (ctrl instanceof ICircleComponent.ControlFlow.Stop) {
@@ -289,7 +291,7 @@ public class CircleExecutionState {
                                 Component.literal(this.currentPos.toShortString()).withStyle(ChatFormatting.RED)),
                             new ItemStack(Items.COMPASS));
                         ICircleComponent.sfx(this.currentPos, executorBlockState, world,
-                            Objects.requireNonNull(env.getImpetus()), false);
+                            impetusEntity, false);
                         halt = true;
                         break;
                     } else {
@@ -301,13 +303,13 @@ public class CircleExecutionState {
             if (found == null) {
                 // will never enter here if there were too many because found will have been set
                 ICircleComponent.sfx(this.currentPos, executorBlockState, world,
-                    Objects.requireNonNull(env.getImpetus()), false);
+                    impetusEntity, false);
                 impetus.postNoExits(this.currentPos);
                 halt = true;
             } else {
                 // A single valid exit position has been found.
                 ICircleComponent.sfx(this.currentPos, executorBlockState, world,
-                    Objects.requireNonNull(env.getImpetus()), true);
+                    impetusEntity, true);
                 currentPos = found.getFirst();
                 enteredFrom = found.getSecond();
                 currentImage = cont.update.withOverriddenUsedOps(0); // reset ops used after each slate finishes executing

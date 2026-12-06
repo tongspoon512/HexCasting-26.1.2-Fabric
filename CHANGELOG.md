@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_36` - 2026-12-06
+
+### Added
+
+- 新法术「移形换位」（`hexcasting:spells/transpose`）：接受两个长/宽/高一致的地之领域 iota，交换两个领域内的方块与实体（不包括玩家）。基础消耗 4 紫水晶粉，体积每超出 1 格额外增加 0.1 紫水晶粉。
+- 玩家创建的领域现在视为其额外施法范围：施法目标位于自己拥有的任一领域内时，不再受常规施法距离限制。
+
+### Changed
+
+- 「地之领域」（生得—地之提整）支持长/宽/高为 1 格的薄片：跨度不足 1 格的轴会对齐到 1 格方块范围。
+
+### Fixed
+
+- NeoForge 端补回原 HexMod 的 Create 联动数据：紫水晶块/紫水晶簇/紫水晶碎片的粉碎配方，以及把 `#hexcasting:slate` 加入 `create:brittle` 方块标签。配方按 Create Adapted 的 `ingredients` 数组格式重写。
+
+### Optimized
+
+- 缓存领域与粒子热路径中的 `Direction` 数组和半径平方；图案板执行时复用 impetus 方块实体查询，少一次 `getBlockEntity`。
+- 清理 `gradle.properties` 中 6 个无引用属性。
+
 ## `0.11.4-build_35` - 2026-11-29
 
 ### Changed

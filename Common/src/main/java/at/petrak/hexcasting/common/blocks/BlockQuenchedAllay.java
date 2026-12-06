@@ -18,6 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlockQuenchedAllay extends Block implements EntityBlock {
     public static final int VARIANTS = 4;
+    private static final Direction[] DIRECTIONS = Direction.values();
 
     public BlockQuenchedAllay(Properties properties) {
         super(properties);
@@ -38,7 +39,7 @@ public class BlockQuenchedAllay extends Block implements EntityBlock {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rand) {
         ParticleOptions options = new ConjureParticleOptions(0x8932b8);
         Vec3 center = Vec3.atCenterOf(pos);
-        for (Direction direction : Direction.values()) {
+        for (Direction direction : DIRECTIONS) {
             int dX = direction.getStepX();
             int dY = direction.getStepY();
             int dZ = direction.getStepZ();
