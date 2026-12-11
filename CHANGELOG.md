@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_37` - 2026-12-11
+
+### Added
+
+- 新增服务端配置 `showDelayedSpellErrors`（默认开启）：控制 `hexdebug:mind_env/schedule` 延迟法术发生事故时是否把错误信息发回玩家，静默施法环境在该项开启时放行事故消息；Fabric（Cloth Config / ModMenu）与 NeoForge 配置界面均可见，并补充中英文 Tooltip。
+
+### Fixed
+
+- 修复 `hexdebug:mind_env/schedule` 在 `delay <= 0` 立即执行分支只捕获 `StackOverflowError`、通用异常会逃逸到服务端 tick 的问题；立即执行与延迟执行现在统一捕获异常并通过 `report` 报告 `MishapInternalException`。
+- 修复 NeoForge 创意标签页「咒法学丨卷轴」被多次重建时（如 JEI 初始化触发 `buildContents`）重复注册 `hexcasting:scroll`、触发 NeoForge 重复条目校验并导致启动崩溃的问题；卷轴条目改为只生成一次。
+
+### Changed
+
+- `hexparse` 文档：新增「近身斥力」咒术方案；修正图案速查表中 `(` / `)` 与静态列表的说明，补充 `mind_env/schedule` 的数据转义与 0 tick 拖延注意事项。
+
 ## `0.11.4-build_36` - 2026-12-06
 
 ### Added

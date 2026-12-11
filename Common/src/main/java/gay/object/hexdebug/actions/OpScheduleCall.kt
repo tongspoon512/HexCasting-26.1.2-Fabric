@@ -86,23 +86,12 @@ object OpScheduleCall : ConstMediaAction {
                 action(tick)
             } catch (e: StackOverflowError) {
                 // A deferred spell must never let an Error escape into the server tick loop.
-                report(MishapEvalTooMuch())
+                report(env, MishapEvalTooMuch())
             } catch (e: Exception) {
-                report(MishapInternalException(e))
+                report(env, MishapInternalException(e))
             }
             executed = true
             return true
-        }
-
-        private fun report(mishap: Mishap) {
-            val msg = mishap.errorMessageWithName(env, Mishap.Context(null, null))
-            if (env is CircleCastEnv) {
-                val impetus = env.impetus
-                if (msg != null && impetus != null) impetus.postPrint(msg)
-            } else {
-                val caster = env.caster
-                if (msg != null && caster != null) caster.sendSystemMessage(msg)
-            }
         }
     }
 
@@ -153,6 +142,10 @@ object OpScheduleCall : ConstMediaAction {
                 action.invoke(tickThisExec)
             } catch (e: StackOverflowError) {
                 throw MishapEvalTooMuch()
+            } catch (e: Exception) {
+                // Keep the immediate path consistent with Task.execute so a buggy spell can never
+                // throw out of the server tick loop.
+                report(env, MishapInternalException(e))
             }
             return listOf()
         }
@@ -163,6 +156,20 @@ object OpScheduleCall : ConstMediaAction {
 
     private fun pickKeyFrom(env: CastingEnvironment): Any? =
         if (env is CircleCastEnv) env.impetus else env.caster
+
+    /**
+     * Reports a delayed-spell mishap to the caster, unless the user turned
+     * "show delayed spell errors" off in the config.
+     */
+    private fun report(env: CastingEnvironment, mishap: Mishap) {
+        if (!HexConfig.server().showDelayedSpellErrors()) return
+        val msg = mishap.errorMessageWithName(env, Mishap.Context(null, null)) ?: return
+        if (env is CircleCastEnv) {
+            env.impetus?.postPrint(msg)
+        } else {
+            env.caster?.sendSystemMessage(msg)
+        }
+    }
 
     @JvmStatic
     fun ProcessQueue(server: MinecraftServer) {

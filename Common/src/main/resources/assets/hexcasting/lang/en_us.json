@@ -298,6 +298,8 @@
   "text.autoconfig.hexcasting.option.server.enablesMindEnvActions.@Tooltip": "Whether the Procrastination Strategy pattern and its companion can be used to delay spell execution.",
   "text.autoconfig.hexcasting.option.server.bypassesSilencedEnvRestrictions": "Bypass Silenced Environment",
   "text.autoconfig.hexcasting.option.server.bypassesSilencedEnvRestrictions.@Tooltip": "If enabled, delayed spells keep their original casting environment (and print messages normally). Otherwise a silenced environment is used to avoid chat spam.",
+  "text.autoconfig.hexcasting.option.server.showDelayedSpellErrors": "Show Delayed Spell Errors",
+  "text.autoconfig.hexcasting.option.server.showDelayedSpellErrors.@Tooltip": "If enabled, mishaps and exceptions from delayed spells are reported in chat. Normal output stays silenced to avoid spam.",
   "text.autoconfig.hexcasting.option.server.maxMatrixSize": "Maximum Matrix Size",
   "text.autoconfig.hexcasting.option.server.maxMatrixSize.@Tooltip": "The maximum number of rows or columns a matrix may have.",
   "text.autoconfig.hexcasting.option.server.maxStringLength": "Maximum String Length",

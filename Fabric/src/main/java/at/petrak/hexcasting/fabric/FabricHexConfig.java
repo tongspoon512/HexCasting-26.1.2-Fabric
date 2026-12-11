@@ -290,6 +290,8 @@ public class FabricHexConfig extends PartitioningSerializer.GlobalData {
         private boolean enablesMindEnvActions = DEFAULT_ENABLES_MIND_ENV_ACTIONS;
         @ConfigEntry.Gui.Tooltip
         private boolean bypassesSilencedEnvRestrictions = DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS;
+        @ConfigEntry.Gui.Tooltip
+        private boolean showDelayedSpellErrors = DEFAULT_SHOW_DELAYED_SPELL_ERRORS;
 
         // --- MoreIotas ---
         @ConfigEntry.BoundedDiscrete(min = MIN_MAX_MATRIX_SIZE, max = MAX_MAX_MATRIX_SIZE)
@@ -498,6 +500,11 @@ public class FabricHexConfig extends PartitioningSerializer.GlobalData {
         @Override
         public boolean bypassesSilencedEnvRestrictions() {
             return bypassesSilencedEnvRestrictions;
+        }
+
+        @Override
+        public boolean showDelayedSpellErrors() {
+            return showDelayedSpellErrors;
         }
 
         @Override

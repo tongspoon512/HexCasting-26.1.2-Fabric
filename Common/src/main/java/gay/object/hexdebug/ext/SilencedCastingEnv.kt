@@ -22,7 +22,11 @@ class SilencedCastingEnv(private val master: PlayerBasedCastEnv) :
 
     override fun printMessage(message: Component) {}
 
-    override fun sendMishapMsgToPlayer(mishap: OperatorSideEffect.DoMishap) {}
+    override fun sendMishapMsgToPlayer(mishap: OperatorSideEffect.DoMishap) {
+        if (HexConfig.server().showDelayedSpellErrors()) {
+            super.sendMishapMsgToPlayer(mishap)
+        }
+    }
 
     companion object {
         @JvmStatic

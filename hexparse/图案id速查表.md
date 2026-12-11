@@ -16,7 +16,8 @@
   - `matrix_2_2_...` / `mat_...`：矩阵
   - `entity_<UUID>`：实体引用（不能引用其他玩家）
   - `_wedsaq...`：直接以笔画角度写图案
-  - `(` / `)`：开/闭括号（数据列表）
+  - `(` / `)`：开/闭括号图案（`open_paren` / `close_paren`）；运行时把两者之间的图案与 iota 收集成一个列表
+  - `[` / `]`：静态数据列表字面量，例如 `[escape]` 直接生成「只含 escape 图案」的列表
 - **卓越法术的笔顺不固定**：`lightning`、`flight`、`three_suns_adrift`、`infinite_void` 等 `per_world_pattern` 图案，每个世界会随机生成一套笔顺；不要用 `_...` 写死它们，也不要指望图案在不同世界间通用。
 - 表格的“输入”列按**压栈顺序**排列：从左到右依次压栈，最右边的是栈顶；图案从栈顶取参，因此源码中的 `args[0]` 对应最左边的参数。“无”表示不需要输入。
 
@@ -136,14 +137,15 @@
 | `domain/wind` | `hexcasting:domain/wind` | vec ×5 | 生得—风之提整：围出五芒星领域（顶面向下延伸 10 格） |
 | `domain/fire` | `hexcasting:domain/fire` | vec ×3 | 生得—火之提整：围出三角形领域（顶面向下延伸 10 格） |
 | `domain/water` | `hexcasting:domain/water` | vec 球心, num 半径 | 生得—水之馏化：围出球形领域（半径不超过 32） |
-| `domain/earth` | `hexcasting:domain/earth` | vec 对角 A, vec 对角 B | 生得—地之提整：围出立方体领域 |
+| `domain/earth` | `hexcasting:domain/earth` | vec 对角 A, vec 对角 B | 生得—地之提整：围出立方体领域；长/宽/高可为 1 格，任一轴跨度不足 1 格时对齐到覆盖 1 格方块的范围 |
 | `domain/euclid_purification` | `hexcasting:domain/euclid_purification` | area | 欧几里得之纯化：返回领域的重心 |
 | `domain/sariel_strategy` | `hexcasting:domain/sariel_strategy` | area, list | 沙利叶之策略：让领域每 3 tick 释放一次列表中的咒术 |
 | `domain/hei_wuchang_strategy` | `hexcasting:domain/hei_wuchang_strategy` | area | 黑无常之策略：销毁领域 |
 | `domain/bai_wuchang_strategy` | `hexcasting:domain/bai_wuchang_strategy` | area | 白无常之策略：暂停或恢复领域的释放 |
 | `domain/mahoraga_purification` | `hexcasting:domain/mahoraga_purification` | vec | 魔虚罗之纯化：返回该向量所在领域的领域 iota |
 | `domain/zone_distillation` | `hexcasting:domain/zone_distillation` | area, bool | 区域之馏化：领域：返回领域内的实体列表（假：除掉落物；真：再排除领域召唤者） |
-| `add_motion` | `hexcasting:add_motion` | entity, vec | 给实体施加冲量 |
+| `spells/transpose` | `hexcasting:spells/transpose` | area 地之领域, area 地之领域 | 移形换位 `wqaqwqaq`：交换两个长/宽/高一致的立方体领域内的方块与实体（不含玩家），容器内容一并迁移；消耗 4 粉 +（体积−1）×0.1 粉；单次上限 32768 格，领域重叠或尺寸不一致会引发事故 |
+| `add_motion` | `hexcasting:add_motion` | entity, vec | 给实体施加冲量；同一施法镜像内对同一实体再次驱动额外 +1 粉（见下方 `mind_env/schedule` 备注） |
 | `blink` | `hexcasting:blink` | entity, num 距离 | 瞬移（短距离） |
 | `break_block` | `hexcasting:break_block` | vec 位置 | 破坏方块（正常掉落） |
 | `place_block` | `hexcasting:place_block` | blockpos 位置 | 放置方块 |
@@ -407,7 +409,7 @@
 | --- | --- | --- | --- |
 | `get_personal_media` | `hexdebug:get_personal_media` | 无 | 读取个人媒体余量 |
 | `get_personal_media_max` | `hexdebug:get_personal_media_max` | 无 | 读取个人媒体上限 |
-| `mind_env/schedule` | `hexdebug:mind_env/schedule` | list 咒术, num 延迟 | 延迟调度一段咒术 |
+| `mind_env/schedule` | `hexdebug:mind_env/schedule` | list 咒术, num 延迟 | 延迟调度一段咒术；延迟 ≤0 时立即执行，但会新建独立 CastingVM/CastingImage，只继承 Ravenmind 数据，不继承驱动的“已驱动实体”标记 |
 | `mind_env/running_code` | `hexdebug:mind_env/running_code` | 无 | 查询正在运行的调度代码 |
 
 ## hexcreating：Create 联动
@@ -437,3 +439,6 @@
 - 领域（`area`）iota 在栈中显示为 `delta(x,y,z)(...)`，浅红色；生成消耗 `13 + ceil(面积 / 8)` 粉。玩家死亡时其领域消失；领域咒核可用媒质代替玩家维持领域。
 - `hexcreating` 图案依赖 Create：目标不是对应方块实体时，读取类图案返回 `null`，写入类图案触发 `MishapBadBlock`。
 - 经验球、掉落物等实体的类型判定可用 `type/entity_<id>` 字面量，例如 `type/entity_experience_orb` 对应 `minecraft:experience_orb`。
+- 玩家自己拥有的领域内的点视为其额外施法范围：目标落在领域中时不再受常规 ambit 限制。
+- 驱动的重复惩罚记录在每个 `CastingImage` 的 userData（`MARKED_MOVED_USERDATA`）中，只在同一次施法镜像内累计。`mind_env/schedule` 的延迟片段（包括 0 tick 的立即执行）会新建 `CastingVM.empty`，只复制 Ravenmind 数据，因此原施法与延迟片段互不共享“已驱动实体”标记：0 tick 拖延中的驱动**不会**触发额外 +1 粉惩罚；但延迟片段自身多次驱动同一实体仍会正常累计。
+- `mind_env/schedule` 会把传入列表当作**指令序列**逐条执行，所以列表里的数据 iota（实体、向量、实体类型等）必须前置 `runtime_escape`，否则会抛 `MishapUnescapedValue`（表现为红色火花、法术完全无效）。`eval` 一个含数据的列表时同理。用括号构造这类列表时要用 `runtime_escape`：`escape` 在括号内只设置转义状态、不会作为图案留在列表中。

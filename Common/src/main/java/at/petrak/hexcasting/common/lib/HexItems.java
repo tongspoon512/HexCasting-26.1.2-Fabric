@@ -47,6 +47,10 @@ public class HexItems {
 
     private static final Map<Identifier, Item> ITEMS = new LinkedHashMap<>(); // preserve insertion order
     private static final Map<CreativeModeTab, List<TabEntry>> ITEM_TABS = new LinkedHashMap<>();
+    // 卷轴条目依赖动作注册表，生成一次即可。创意标签页每次重建都会再次调用
+    // registerItemCreativeTab；若不加此标记，条目会不断累积，导致 NeoForge 26.1
+    // 的 BuildCreativeModeTabContentsEvent 因重复 ItemStack 抛 IllegalArgumentException。
+    private static boolean scrollEntriesGenerated = false;
 
 
     public static final Item AMETHYST_DUST = make("amethyst_dust", new Item(props().setId(itemKey("amethyst_dust"))));
@@ -175,6 +179,9 @@ public class HexItems {
     }
 
     private static void generateScrollEntries() {
+        if (scrollEntriesGenerated) return;
+        scrollEntriesGenerated = true;
+
         var keyList = new ArrayList<ResourceKey<ActionRegistryEntry>>();
         Registry<ActionRegistryEntry> regi = IXplatAbstractions.INSTANCE.getActionRegistry();
         for (var key : regi.registryKeySet())

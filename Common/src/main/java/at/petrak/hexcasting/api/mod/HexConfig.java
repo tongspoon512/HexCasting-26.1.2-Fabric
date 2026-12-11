@@ -150,6 +150,7 @@ public class HexConfig {
         boolean DEFAULT_PERSONAL_MEDIA_AFTER_ENLIGHTENED = true;
         boolean DEFAULT_ENABLES_MIND_ENV_ACTIONS = true;
         boolean DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS = false;
+        boolean DEFAULT_SHOW_DELAYED_SPELL_ERRORS = true;
 
         // --- MoreIotas ---
         int DEFAULT_MAX_MATRIX_SIZE = 144;
@@ -230,6 +231,15 @@ public class HexConfig {
 
         default boolean bypassesSilencedEnvRestrictions() {
             return DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS;
+        }
+
+        /**
+         * Whether delayed spells report mishaps/exceptions to the caster. Only matters when the
+         * silenced casting environment is in use; {@link #bypassesSilencedEnvRestrictions()} takes
+         * precedence and shows everything.
+         */
+        default boolean showDelayedSpellErrors() {
+            return DEFAULT_SHOW_DELAYED_SPELL_ERRORS;
         }
     }
 
