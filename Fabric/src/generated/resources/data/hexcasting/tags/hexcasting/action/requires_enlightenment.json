@@ -9,13 +9,10 @@
     "hexcasting:summon_rain",
     "hexcasting:brainsweep",
     "hexcasting:craft/battery",
-    "hexcasting:three_suns_adrift",
-    "hexcasting:infinite_void",
     "hexcasting:potion/regeneration",
     "hexcasting:potion/night_vision",
     "hexcasting:potion/absorption",
     "hexcasting:potion/haste",
-    "hexcasting:potion/strength",
-    "hexcasting:life/idle_transfiguration"
+    "hexcasting:potion/strength"
   ]
 }

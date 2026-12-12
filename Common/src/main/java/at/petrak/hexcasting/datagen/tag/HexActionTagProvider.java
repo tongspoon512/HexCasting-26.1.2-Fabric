@@ -25,8 +25,7 @@ public class HexActionTagProvider extends KeyTagProvider<ActionRegistryEntry> {
         // In-game almost all great spells are always per-world
         for (var normalGreat : new String[]{
             "lightning", "flight", "create_lava", "teleport/great", "sentinel/create/great",
-            "dispel_rain", "summon_rain", "brainsweep", "craft/battery", "three_suns_adrift",
-            "infinite_void",
+            "dispel_rain", "summon_rain", "brainsweep", "craft/battery",
             "potion/regeneration", "potion/night_vision", "potion/absorption", "potion/haste", "potion/strength"
         }) {
             var loc = modLoc(normalGreat);
@@ -36,13 +35,6 @@ public class HexActionTagProvider extends KeyTagProvider<ActionRegistryEntry> {
             tag(ersatzActionTag(HexTags.Actions.PER_WORLD_PATTERN)).add(key);
         }
         // deciding that akashic write can be just a normal spell (as a treat)
-
-        // 无为转变改为卓越法术：需要启蒙才能施放，也可作为启蒙起点。
-        // 但它保留固定图案（不加入 per_world_pattern），因此不放进上面的循环。
-        var idleTransfiguration = ResourceKey.create(IXplatAbstractions.INSTANCE.getActionRegistry().key(),
-            modLoc("life/idle_transfiguration"));
-        tag(ersatzActionTag(HexTags.Actions.REQUIRES_ENLIGHTENMENT)).add(idleTransfiguration);
-        tag(ersatzActionTag(HexTags.Actions.CAN_START_ENLIGHTEN)).add(idleTransfiguration);
     }
 
     private static TagKey<ActionRegistryEntry> ersatzActionTag(TagKey<ActionRegistryEntry> real) {
