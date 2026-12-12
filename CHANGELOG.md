@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_40` - 2026-12-12
+
+### Fixed
+
+- 恢复拆分时误删的 66 个本体图案注册（`add`、`sub`、`mul`、`div`、`sin`、`swap`、`rotate`、`duplicate`、`explode`、`blink`、`conjure_block`、`place_block`、`fisherman`、`recharge` 等）。此前这些图案不在 ActionRegistry 中，表现为右键图案搜索缺失、施放无效，并因指南书书页找不到对应图案导致整本书加载失败（`Error loading and compiling book hexcasting:thehexbook`）。
+
 ## `0.11.4-build_39` - 2026-12-12
 
 ### Fixed
