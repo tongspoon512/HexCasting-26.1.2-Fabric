@@ -6,7 +6,7 @@ A port of **Hex Casting** to **Minecraft 26.1.2 (Fabric / NeoForge)**. The origi
 
 This repository starts from upstream 0.11.4 and moves the 1.20.1-era implementation onto the 26.1 API stack: official names directly (no obfuscation, no remapping), Java 25, render state / submit pipeline for rendering, and payload packets for networking. `Common` holds the shared implementation; `Fabric` and `NeoForge` only keep platform wiring, mixins and resource conditions.
 
-On top of that, this branch also ports [HexDebug](https://github.com/object-Object/HexDebug)'s **Splicing Table** for editing iota lists in game.
+> **26.1.2 split notice**: every non-upstream feature (HexDebug splicing table, HexCassettes, MoreIotas, HexCreating, custom domain/life spells, scrying lens assembly, slow-release saw, Hexcessible spell GUI, HexParse and all custom config options) has been moved out into a standalone addon, **HexSpoon** ([tongspoon512/hexspoon](https://github.com/tongspoon512/hexspoon)). This jar now contains upstream HexCasting only; install HexSpoon alongside it for those features.
 
 > **Personal port disclaimer**
 >

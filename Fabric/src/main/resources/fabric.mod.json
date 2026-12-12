@@ -31,12 +31,10 @@
       "at.petrak.hexcasting.fabric.datagen.HexFabricDataGenerators"
     ],
     "cardinal-components": [
-      "at.petrak.hexcasting.fabric.cc.HexCardinalComponents",
-      "ram.talia.moreiotas.fabric.cc.MoreIotasCardinalComponents"
+      "at.petrak.hexcasting.fabric.cc.HexCardinalComponents"
     ],
     "jei_mod_plugin": [
-      "at.petrak.hexcasting.interop.jei.HexJEIPlugin",
-      "pub.pigeon.yggdyy.hexcreating.client.HexCreatingJeiPlugin"
+      "at.petrak.hexcasting.interop.jei.HexJEIPlugin"
     ],
     "modmenu": [
       "at.petrak.hexcasting.fabric.interop.ModMenuInterop"
@@ -44,8 +42,7 @@
   },
   "mixins": [
     "hexplat.mixins.json",
-    "fabricasting.mixins.json",
-    "hexcreating.mixins.json"
+    "fabricasting.mixins.json"
   ],
   "accessWidener": "fabricasting.accesswidener",
   "depends": {
@@ -77,13 +74,11 @@
       "hexcasting:harness",
       "hexcasting:patterns",
       "hexcasting:client_casting_stack",
-      "hexcassettes:cassettes",
       "hexcasting:pigment",
       "hexcasting:iota_holder",
       "hexcasting:media_holder",
       "hexcasting:hex_holder",
-      "hexcasting:variant_item",
-      "moreiotas:chat_prefix_holder"
+      "hexcasting:variant_item"
     ]
   }
 }

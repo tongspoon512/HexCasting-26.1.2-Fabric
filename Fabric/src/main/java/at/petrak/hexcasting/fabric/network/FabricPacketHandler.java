@@ -1,15 +1,6 @@
 package at.petrak.hexcasting.fabric.network;
 
 import at.petrak.hexcasting.common.msgs.*;
-import gay.object.hexdebug.networking.MsgSplicingTableActionC2S;
-import gay.object.hexdebug.networking.MsgSplicingTableDrawPatternC2S;
-import gay.object.hexdebug.networking.MsgSplicingTableGetDataC2S;
-import gay.object.hexdebug.networking.MsgSplicingTableNewDataS2C;
-import gay.object.hexdebug.networking.MsgSplicingTableSelectC2S;
-import gay.object.hexdebug.networking.MsgSplicingTableViewC2S;
-import miyucomics.hexcassettes.network.MsgCassetteRemoveC2S;
-import miyucomics.hexcassettes.network.MsgCassetteSyncRequestC2S;
-import miyucomics.hexcassettes.network.MsgCassetteSyncS2C;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -44,13 +35,6 @@ public class FabricPacketHandler {
         registerType(MsgNewSpellPatternC2S.ID, MsgNewSpellPatternC2S::deserialize);
         registerType(MsgShiftScrollC2S.ID, MsgShiftScrollC2S::deserialize);
 
-        var splicingGetData = registerType(MsgSplicingTableGetDataC2S.ID, MsgSplicingTableGetDataC2S::deserialize);
-        var splicingSelect = registerType(MsgSplicingTableSelectC2S.ID, MsgSplicingTableSelectC2S::deserialize);
-        var splicingView = registerType(MsgSplicingTableViewC2S.ID, MsgSplicingTableViewC2S::deserialize);
-        var splicingAction = registerType(MsgSplicingTableActionC2S.ID, MsgSplicingTableActionC2S::deserialize);
-        var splicingDrawPattern = registerType(MsgSplicingTableDrawPatternC2S.ID, MsgSplicingTableDrawPatternC2S::deserialize);
-        var splicingNewData = registerType(MsgSplicingTableNewDataS2C.ID, MsgSplicingTableNewDataS2C::deserialize);
-
         var newPattern = registerType(MsgNewSpellPatternS2C.ID, MsgNewSpellPatternS2C::deserialize);
         var castParticle = registerType(MsgCastParticleS2C.ID, MsgCastParticleS2C::deserialize);
         var openGui = registerType(MsgOpenSpellGuiS2C.ID, MsgOpenSpellGuiS2C::deserialize);
@@ -61,33 +45,11 @@ public class FabricPacketHandler {
         var newPatterns = registerType(MsgNewSpiralPatternsS2C.ID, MsgNewSpiralPatternsS2C::deserialize);
         var clearPatterns = registerType(MsgClearSpiralPatternsS2C.ID, MsgClearSpiralPatternsS2C::deserialize);
 
-        var pullClipboard = registerType(MsgPullClipboardS2C.ID, MsgPullClipboardS2C::deserialize);
-        var pushClipboard = registerType(MsgPushClipboardC2S.ID, MsgPushClipboardC2S::deserialize);
-
-        var cassetteSync = registerType(MsgCassetteSyncS2C.ID, MsgCassetteSyncS2C::deserialize);
-        registerType(MsgCassetteRemoveC2S.ID, MsgCassetteRemoveC2S::deserialize);
-        registerType(MsgCassetteSyncRequestC2S.ID, MsgCassetteSyncRequestC2S::deserialize);
 
         registerServerReceiver(MsgNewSpellPatternC2S.ID,
             (msg, server, player) -> ((MsgNewSpellPatternC2S) msg).handle(server, player));
         registerServerReceiver(MsgShiftScrollC2S.ID,
             (msg, server, player) -> ((MsgShiftScrollC2S) msg).handle(server, player));
-        registerServerReceiver(MsgSplicingTableGetDataC2S.ID,
-            (msg, server, player) -> MsgSplicingTableGetDataC2S.handle(player));
-        registerServerReceiver(MsgSplicingTableSelectC2S.ID,
-            (msg, server, player) -> MsgSplicingTableSelectC2S.handle(player, (MsgSplicingTableSelectC2S) msg));
-        registerServerReceiver(MsgSplicingTableViewC2S.ID,
-            (msg, server, player) -> MsgSplicingTableViewC2S.handle(player, (MsgSplicingTableViewC2S) msg));
-        registerServerReceiver(MsgSplicingTableActionC2S.ID,
-            (msg, server, player) -> MsgSplicingTableActionC2S.handle(player, (MsgSplicingTableActionC2S) msg));
-        registerServerReceiver(MsgSplicingTableDrawPatternC2S.ID,
-            (msg, server, player) -> MsgSplicingTableDrawPatternC2S.handle(player, (MsgSplicingTableDrawPatternC2S) msg));
-        registerServerReceiver(MsgPushClipboardC2S.ID,
-            (msg, server, player) -> MsgPushClipboardC2S.handle(player, (MsgPushClipboardC2S) msg));
-        registerServerReceiver(MsgCassetteRemoveC2S.ID,
-            (msg, server, player) -> MsgCassetteRemoveC2S.handle(player, (MsgCassetteRemoveC2S) msg));
-        registerServerReceiver(MsgCassetteSyncRequestC2S.ID,
-            (msg, server, player) -> MsgCassetteSyncRequestC2S.handle(player));
 
         RECEIVERS.put(newPattern.id(), (msg, ctx) -> MsgNewSpellPatternS2C.handle((MsgNewSpellPatternS2C) msg));
         RECEIVERS.put(castParticle.id(), (msg, ctx) -> MsgCastParticleS2C.handle((MsgCastParticleS2C) msg));
@@ -100,12 +62,6 @@ public class FabricPacketHandler {
             (msg, ctx) -> MsgNewSpiralPatternsS2C.handle((MsgNewSpiralPatternsS2C) msg));
         RECEIVERS.put(clearPatterns.id(),
             (msg, ctx) -> MsgClearSpiralPatternsS2C.handle((MsgClearSpiralPatternsS2C) msg));
-        RECEIVERS.put(splicingNewData.id(),
-            (msg, ctx) -> MsgSplicingTableNewDataS2C.handle((MsgSplicingTableNewDataS2C) msg));
-        RECEIVERS.put(pullClipboard.id(),
-            (msg, ctx) -> MsgPullClipboardS2C.handle((MsgPullClipboardS2C) msg));
-        RECEIVERS.put(cassetteSync.id(),
-            (msg, ctx) -> MsgCassetteSyncS2C.handle((MsgCassetteSyncS2C) msg));
     }
 
     private static final Map<Identifier, ClientReceiver> RECEIVERS = new HashMap<>();

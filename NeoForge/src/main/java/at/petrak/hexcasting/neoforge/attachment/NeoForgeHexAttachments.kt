@@ -17,7 +17,6 @@ import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.attachment.AttachmentType
 import net.neoforged.neoforge.common.util.ValueIOSerializable
-import miyucomics.hexcassettes.data.CassetteState
 import java.util.function.Supplier
 
 /**
@@ -167,38 +166,6 @@ object NeoForgeHexAttachments {
     val BRAINSWEPT: AttachmentType<BrainsweptData> =
         AttachmentType.serializable(Supplier { BrainsweptData() }).build()
 
-    /** hexcassettes：已拥有的卡带槽位与排队咒术。 */
-    class CassetteData : ValueIOSerializable {
-        val state: CassetteState = CassetteState()
-
-        override fun serialize(output: ValueOutput) {
-            output.store(TAG_CASSETTES, CompoundTag.CODEC, state.serialize())
-        }
-
-        override fun deserialize(input: ValueInput) {
-            state.load(input.read(TAG_CASSETTES, CompoundTag.CODEC).orElseGet { CompoundTag() })
-        }
-    }
-
-    val CASSETTES: AttachmentType<CassetteData> =
-        AttachmentType.serializable(Supplier { CassetteData() }).build()
-
-    /** MoreIotas：聊天前缀。 */
-    class ChatPrefixData : ValueIOSerializable {
-        var prefix: String? = null
-
-        override fun serialize(output: ValueOutput) {
-            prefix?.let { output.putString(TAG_CHAT_PREFIX, it) }
-        }
-
-        override fun deserialize(input: ValueInput) {
-            prefix = input.getString(TAG_CHAT_PREFIX).orElse(null)
-        }
-    }
-
-    val CHAT_PREFIX: AttachmentType<ChatPrefixData> =
-        AttachmentType.serializable(Supplier { ChatPrefixData() }).build()
-
     private const val TAG_ALLOWED = "allowed"
     private const val TAG_TIME_LEFT = "time_left"
     private const val TAG_DIMENSION = "dimension"
@@ -213,5 +180,4 @@ object NeoForgeHexAttachments {
     private const val TAG_PATTERNS = "patterns"
     private const val TAG_BRAINSWEPT = "brainswept"
     private const val TAG_CASSETTES = "hexcassettes"
-    private const val TAG_CHAT_PREFIX = "moreiotas:prefix"
 }

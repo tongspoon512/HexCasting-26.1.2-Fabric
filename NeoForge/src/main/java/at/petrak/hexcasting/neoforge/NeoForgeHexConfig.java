@@ -152,8 +152,6 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
         @ConfigEntry.Gui.Tooltip
         private double gridSnapThreshold = DEFAULT_GRID_SNAP_THRESHOLD;
         @ConfigEntry.Gui.Tooltip
-        private double gridSpacing = DEFAULT_GRID_SPACING;
-        @ConfigEntry.Gui.Tooltip
         private boolean clickingTogglesDrawing = DEFAULT_CLICKING_TOGGLES_DRAWING;
         @ConfigEntry.Gui.Tooltip
         private boolean alwaysShowListCommas = DEFAULT_ALWAYS_SHOW_LIST_COMMAS;
@@ -161,17 +159,10 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
         private boolean advancedTooltipsShowsIotaNBT = DEFAULT_ADVANCED_TOOLTIPS_SHOWS_IOTA_NBT;
         @ConfigEntry.Gui.Tooltip
         private boolean staticActiveSlates = DEFAULT_STATIC_ACTIVE_SLATES;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 3, max = 20)
-        private int patternAutocompleteCount = DEFAULT_PATTERN_AUTOCOMPLETE_COUNT;
-        @ConfigEntry.Gui.Tooltip
-        private boolean showPatternDocsInAutocomplete = DEFAULT_SHOW_PATTERN_DOCS_IN_AUTOCOMPLETE;
 
         @Override
         public void validatePostLoad() throws ValidationException {
             this.gridSnapThreshold = Mth.clamp(this.gridSnapThreshold, 0.5, 1.0);
-            this.gridSpacing = Mth.clamp(this.gridSpacing, 0.5, 2.0);
-            this.patternAutocompleteCount = Mth.clamp(this.patternAutocompleteCount, 3, 20);
         }
 
         @Override
@@ -200,17 +191,6 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
         }
 
         @Override
-        public double gridSpacing() {
-            return gridSpacing;
-        }
-
-        @Override
-        public void setGridSpacing(double spacing) {
-            this.gridSpacing = Mth.clamp(spacing, 0.5, 2.0);
-            AutoConfig.getConfigHolder(NeoForgeHexConfig.class).save();
-        }
-
-        @Override
         public boolean clickingTogglesDrawing() {
              return clickingTogglesDrawing;
         }
@@ -230,15 +210,6 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
           return staticActiveSlates; 
         }
 
-        @Override
-        public int patternAutocompleteCount() {
-            return patternAutocompleteCount;
-        }
-
-        @Override
-        public boolean showPatternDocsInAutocomplete() {
-            return showPatternDocsInAutocomplete;
-        }
     }
 
     @Config(name = "server")
@@ -270,46 +241,6 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
         
         @ConfigEntry.Gui.Tooltip
         private double traderScrollChance = DEFAULT_TRADER_SCROLL_CHANCE;
-
-        // --- Hexcassettes ---
-        @ConfigEntry.Gui.Tooltip
-        private int maxCassettes = DEFAULT_MAX_CASSETTES;
-
-        // --- HexDebug personal media pool ---
-        @ConfigEntry.Gui.Tooltip
-        private boolean personalMediaPool = DEFAULT_PERSONAL_MEDIA_POOL;
-        @ConfigEntry.Gui.Tooltip
-        private int personalMediaMax = DEFAULT_PERSONAL_MEDIA_MAX;
-        @ConfigEntry.Gui.Tooltip
-        private int personalMediaRegenStep = DEFAULT_PERSONAL_MEDIA_REGEN_STEP;
-        @ConfigEntry.Gui.Tooltip
-        private int personalMediaRegenInterval = DEFAULT_PERSONAL_MEDIA_REGEN_INTERVAL;
-        @ConfigEntry.Gui.Tooltip
-        private boolean personalMediaAfterEnlightened = DEFAULT_PERSONAL_MEDIA_AFTER_ENLIGHTENED;
-        @ConfigEntry.Gui.Tooltip
-        private boolean enablesMindEnvActions = DEFAULT_ENABLES_MIND_ENV_ACTIONS;
-        @ConfigEntry.Gui.Tooltip
-        private boolean bypassesSilencedEnvRestrictions = DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS;
-        @ConfigEntry.Gui.Tooltip
-        private boolean showDelayedSpellErrors = DEFAULT_SHOW_DELAYED_SPELL_ERRORS;
-
-        // --- MoreIotas ---
-        @ConfigEntry.BoundedDiscrete(min = MIN_MAX_MATRIX_SIZE, max = MAX_MAX_MATRIX_SIZE)
-        @ConfigEntry.Gui.Tooltip
-        private int maxMatrixSize = DEFAULT_MAX_MATRIX_SIZE;
-        @ConfigEntry.BoundedDiscrete(min = MIN_MAX_STRING_LENGTH, max = MAX_MAX_STRING_LENGTH)
-        @ConfigEntry.Gui.Tooltip
-        private int maxStringLength = DEFAULT_MAX_STRING_LENGTH;
-        @ConfigEntry.Gui.Tooltip
-        private double setBlockStringCost = DEFAULT_SET_BLOCK_STRING_COST;
-        @ConfigEntry.Gui.Tooltip
-        private double nameCost = DEFAULT_NAME_COST;
-
-        // --- 无为转变 ---
-        @ConfigEntry.Gui.Tooltip
-        private List<String> idleTransfigurationWhitelist = List.of();
-        @ConfigEntry.Gui.Tooltip
-        private List<String> idleTransfigurationBlacklist = DEFAULT_IDLE_TRANSFIGURATION_BLACKLIST;
 
         // ModMenu bad and doesn't like java objects in here so we do stupid string parsing
         @ConfigEntry.Gui.Tooltip
@@ -350,17 +281,8 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
             this.globalCostScaling = Math.max(this.globalCostScaling, 0);
             this.traderScrollChance = Mth.clamp(this.traderScrollChance, 0.0, 1.0);
 
-            this.personalMediaMax = Math.max(this.personalMediaMax, 0);
-            this.personalMediaRegenStep = Math.max(this.personalMediaRegenStep, 0);
-            this.personalMediaRegenInterval = Math.max(this.personalMediaRegenInterval, 1);
 
-            this.maxMatrixSize = Mth.clamp(this.maxMatrixSize, MIN_MAX_MATRIX_SIZE, MAX_MAX_MATRIX_SIZE);
-            this.maxStringLength = Mth.clamp(this.maxStringLength, MIN_MAX_STRING_LENGTH, MAX_MAX_STRING_LENGTH);
-            this.setBlockStringCost = Mth.clamp(this.setBlockStringCost, 0.0, Double.MAX_VALUE);
-            this.nameCost = Mth.clamp(this.nameCost, 0.0, Double.MAX_VALUE);
 
-            this.idleTransfigurationWhitelist = sanitizeIds(this.idleTransfigurationWhitelist);
-            this.idleTransfigurationBlacklist = sanitizeIds(this.idleTransfigurationBlacklist);
 
             this.costRescaleMap = new Object2DoubleOpenHashMap<>();
             try {
@@ -460,81 +382,6 @@ public class NeoForgeHexConfig extends PartitioningSerializer.GlobalData {
         @Override
         public boolean trueNameHasAmbit() {
             return doesTrueNameHaveAmbit;
-        }
-
-        @Override
-        public int maxCassettes() {
-            return Math.max(0, maxCassettes);
-        }
-
-        @Override
-        public boolean personalMediaPool() {
-            return personalMediaPool;
-        }
-
-        @Override
-        public int personalMediaMax() {
-            return personalMediaMax;
-        }
-
-        @Override
-        public int personalMediaRegenStep() {
-            return personalMediaRegenStep;
-        }
-
-        @Override
-        public int personalMediaRegenInterval() {
-            return personalMediaRegenInterval;
-        }
-
-        @Override
-        public boolean personalMediaAfterEnlightened() {
-            return personalMediaAfterEnlightened;
-        }
-
-        @Override
-        public boolean enablesMindEnvActions() {
-            return enablesMindEnvActions;
-        }
-
-        @Override
-        public boolean bypassesSilencedEnvRestrictions() {
-            return bypassesSilencedEnvRestrictions;
-        }
-
-        @Override
-        public boolean showDelayedSpellErrors() {
-            return showDelayedSpellErrors;
-        }
-
-        @Override
-        public int maxMatrixSize() {
-            return maxMatrixSize;
-        }
-
-        @Override
-        public int maxStringLength() {
-            return maxStringLength;
-        }
-
-        @Override
-        public double setBlockStringCost() {
-            return setBlockStringCost;
-        }
-
-        @Override
-        public double nameCost() {
-            return nameCost;
-        }
-
-        @Override
-        public List<String> idleTransfigurationWhitelist() {
-            return idleTransfigurationWhitelist;
-        }
-
-        @Override
-        public List<String> idleTransfigurationBlacklist() {
-            return idleTransfigurationBlacklist;
         }
 
         /** 忽略无法解析的实体 id，避免一条拼写错误让整份配置加载失败。 */

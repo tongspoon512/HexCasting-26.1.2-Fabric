@@ -1,7 +1,6 @@
 package at.petrak.hexcasting.fabric.mixin;
 
 import at.petrak.hexcasting.common.lib.HexAttributes;
-import gay.object.hexdebug.media.HexDebugAttributes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -27,8 +26,5 @@ public abstract class FabricPlayerMixin extends LivingEntity {
         out.add(HexAttributes.holder(HexAttributes.MEDIA_CONSUMPTION_MODIFIER));
         out.add(HexAttributes.holder(HexAttributes.AMBIT_RADIUS));
         out.add(HexAttributes.holder(HexAttributes.SENTINEL_RADIUS));
-        out.add(HexDebugAttributes.holder(HexDebugAttributes.PERSONAL_MEDIA));
-        out.add(HexDebugAttributes.holder(HexDebugAttributes.PERSONAL_MEDIA_MAX));
-        out.add(HexDebugAttributes.holder(HexDebugAttributes.PERSONAL_MEDIA_REGEN));
     }
 }

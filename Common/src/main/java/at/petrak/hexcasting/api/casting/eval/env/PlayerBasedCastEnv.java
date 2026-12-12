@@ -18,13 +18,10 @@ import at.petrak.hexcasting.api.utils.HexUtils;
 import at.petrak.hexcasting.api.utils.MediaHelper;
 import at.petrak.hexcasting.common.lib.HexAttributes;
 import at.petrak.hexcasting.common.lib.HexDamageTypes;
-import at.petrak.hexcasting.common.lib.HexItems;
-import at.petrak.hexcasting.common.casting.actions.spells.domain.AreaField;
 import at.petrak.hexcasting.common.misc.HexDamageSources;
 import at.petrak.hexcasting.xplat.IXplatAbstractions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.Identifier;
@@ -140,12 +137,6 @@ public abstract class PlayerBasedCastEnv extends CastingEnvironment {
             return true;
         }
 
-        // 玩家自己创建的领域视为额外施法范围
-        if (this.caster.level() instanceof ServerLevel serverLevel
-            && AreaField.INSTANCE.findOwnedContaining(serverLevel, this.caster.getUUID(), vec) != null) {
-            return true;
-        }
-
         return vec.distanceToSqr(this.caster.position()) <= ambitRadius * ambitRadius + 0.00000000001;
     }
 
@@ -170,7 +161,7 @@ public abstract class PlayerBasedCastEnv extends CastingEnvironment {
             }
         }
 
-        if (costLeft > 0 && allowOvercast && !this.isOvercastBlockedBySaw()) {
+        if (costLeft > 0 && allowOvercast) {
             double mediaToHealth = HexConfig.common().mediaToHealthRate();
             double healthToRemove = Math.max(costLeft / mediaToHealth, 0.5);
             if (simulate) {
@@ -209,21 +200,6 @@ public abstract class PlayerBasedCastEnv extends CastingEnvironment {
         var adv = this.world.getServer().getAdvancements().get(modLoc("y_u_no_cast_angy"));
         var advs = this.caster.getAdvancements();
         return advs.getOrStartProgress(adv).isDone();
-    }
-
-    /**
-     * 已启迪的玩家只要把缓释锯带在物品栏里，就不允许再以消耗生命值的方式施法。
-     */
-    protected boolean isOvercastBlockedBySaw() {
-        if (!this.isEnlightened()) {
-            return false;
-        }
-        for (ItemStack stack : this.caster.getInventory().getNonEquipmentItems()) {
-            if (stack.is(HexItems.SLOW_RELEASE_SAW)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     @Override

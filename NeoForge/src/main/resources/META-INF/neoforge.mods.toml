@@ -12,9 +12,6 @@ logoFile="logo.png"
 config="hexplat.mixins.json"
 
 [[mixins]]
-config="hexcreating.mixins.json"
-
-[[mixins]]
 config="hexcasting.neoforge.mixins.json"
 
 [[dependencies.hexcasting]]
@@ -50,11 +47,4 @@ modId="patchouli"
 type="required"
 versionRange="[26.1-94,26.2)"
 ordering="NONE"
-side="BOTH"
-
-[[dependencies.hexcasting]]
-modId="create"
-type="optional"
-versionRange="[6.0,)"
-ordering="AFTER"
 side="BOTH"

@@ -16,7 +16,6 @@ import at.petrak.hexcasting.common.casting.actions.akashic.OpAkashicWrite;
 import at.petrak.hexcasting.common.casting.actions.circles.OpCircleBounds;
 import at.petrak.hexcasting.common.casting.actions.circles.OpImpetusDir;
 import at.petrak.hexcasting.common.casting.actions.circles.OpImpetusPos;
-import at.petrak.hexcasting.common.casting.actions.environment.OpBooleanPlane;
 import at.petrak.hexcasting.common.casting.actions.environment.OpGetMedia;
 import at.petrak.hexcasting.common.casting.actions.escaping.*;
 import at.petrak.hexcasting.common.casting.actions.eval.*;
@@ -44,7 +43,6 @@ import at.petrak.hexcasting.common.casting.actions.selectors.OpGetCaster;
 import at.petrak.hexcasting.common.casting.actions.selectors.OpGetEntitiesBy;
 import at.petrak.hexcasting.common.casting.actions.selectors.OpGetEntityAt;
 import at.petrak.hexcasting.common.casting.actions.spells.*;
-import at.petrak.hexcasting.common.casting.actions.spells.domain.*;
 import at.petrak.hexcasting.common.casting.actions.spells.great.*;
 import at.petrak.hexcasting.common.casting.actions.spells.sentinel.OpCreateSentinel;
 import at.petrak.hexcasting.common.casting.actions.spells.sentinel.OpDestroySentinel;
@@ -105,232 +103,6 @@ public class HexActions {
         new ActionRegistryEntry(HexPattern.fromAngles("weaqa", HexDir.EAST), OpEntityRaycast.INSTANCE));
     public static final ActionRegistryEntry GET_MEDIA = make("get_media",
         new ActionRegistryEntry(HexPattern.fromAngles("dde", HexDir.WEST), OpGetMedia.INSTANCE));
-    public static final ActionRegistryEntry BOOLEAN_PLANE = make("boolean_plane",
-        new ActionRegistryEntry(HexPattern.fromAngles("qwqawq", HexDir.EAST), OpBooleanPlane.INSTANCE));
-
-    // == spell circle getters ==
-
-    public static final ActionRegistryEntry CIRCLE$IMPETUS_POST = make("circle/impetus_pos",
-        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqae", HexDir.SOUTH_WEST), OpImpetusPos.INSTANCE));
-    public static final ActionRegistryEntry CIRCLE$IMPETUS_DIR = make("circle/impetus_dir",
-        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqaewede", HexDir.SOUTH_WEST), OpImpetusDir.INSTANCE));
-    public static final ActionRegistryEntry CIRCLE$BOUNDS$MIN = make("circle/bounds/min",
-        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqaewdd", HexDir.SOUTH_WEST), new OpCircleBounds(false)));
-    public static final ActionRegistryEntry CIRCLE$BOUNDS$MAX = make("circle/bounds/max",
-        new ActionRegistryEntry(HexPattern.fromAngles("aqwqawaaqa", HexDir.WEST), new OpCircleBounds(true)));
-
-    // == Modify Stack ==
-
-    public static final ActionRegistryEntry SWAP = make("swap",
-        new ActionRegistryEntry(HexPattern.fromAngles("aawdd", HexDir.EAST), new OpTwiddling(2, new int[]{1, 0})));
-    public static final ActionRegistryEntry ROTATE = make("rotate",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaeaa", HexDir.EAST), new OpTwiddling(3, new int[]{1, 2, 0})));
-    public static final ActionRegistryEntry ROTATE_REVERSE = make("rotate_reverse",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddqdd",
-            HexDir.NORTH_EAST), new OpTwiddling(3, new int[]{2, 0, 1})));
-    public static final ActionRegistryEntry DUPLICATE = make("duplicate",
-        new ActionRegistryEntry(HexPattern.fromAngles("aadaa", HexDir.EAST), new OpTwiddling(1, new int[]{0, 0})));
-    public static final ActionRegistryEntry OVER = make("over",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaedd", HexDir.EAST), new OpTwiddling(2, new int[]{0, 1, 0})));
-    public static final ActionRegistryEntry TUCK = make("tuck",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddqaa", HexDir.EAST), new OpTwiddling(2, new int[]{1, 0, 1})));
-    public static final ActionRegistryEntry TWO_DUP = make("2dup",
-        new ActionRegistryEntry(HexPattern.fromAngles("aadadaaw",
-            HexDir.EAST), new OpTwiddling(2, new int[]{0, 1, 0, 1})));
-
-    public static final ActionRegistryEntry STACK_LEN = make("stack_len",
-        new ActionRegistryEntry(HexPattern.fromAngles("qwaeawqaeaqa", HexDir.NORTH_WEST), OpStackSize.INSTANCE));
-    public static final ActionRegistryEntry DUPLICATE_N = make("duplicate_n",
-        new ActionRegistryEntry(HexPattern.fromAngles("aadaadaa", HexDir.EAST), OpDuplicateN.INSTANCE));
-    public static final ActionRegistryEntry FISHERMAN = make("fisherman",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddad", HexDir.WEST), OpFisherman.INSTANCE));
-    public static final ActionRegistryEntry FISHERMAN$COPY = make("fisherman/copy",
-        new ActionRegistryEntry(HexPattern.fromAngles("aada", HexDir.EAST), OpFishermanButItCopies.INSTANCE));
-    public static final ActionRegistryEntry SWIZZLE = make("swizzle",
-        new ActionRegistryEntry(HexPattern.fromAngles("qaawdde",
-            HexDir.SOUTH_EAST), OpAlwinfyHasAscendedToABeingOfPureMath.INSTANCE));
-
-    // == Math ==
-
-    public static final ActionRegistryEntry ADD = make("add",
-        new OperationAction(HexPattern.fromAngles("waaw", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry SUB = make("sub",
-        new OperationAction(HexPattern.fromAngles("wddw", HexDir.NORTH_WEST)));
-    public static final ActionRegistryEntry MUL_DOT = make("mul",
-        new OperationAction(HexPattern.fromAngles("waqaw", HexDir.SOUTH_EAST)));
-    public static final ActionRegistryEntry DIV_CROSS = make("div",
-        new OperationAction(HexPattern.fromAngles("wdedw", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry ABS = make("abs",
-        new OperationAction(HexPattern.fromAngles("wqaqw", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry POW_PROJ = make("pow",
-        new OperationAction(HexPattern.fromAngles("wedew", HexDir.NORTH_WEST)));
-    public static final ActionRegistryEntry FLOOR = make("floor",
-        new OperationAction(HexPattern.fromAngles("ewq", HexDir.EAST)));
-    public static final ActionRegistryEntry CEIL = make("ceil",
-        new OperationAction(HexPattern.fromAngles("qwe", HexDir.EAST)));
-
-    public static final ActionRegistryEntry CONSTRUCT_VEC = make("construct_vec",
-        new OperationAction(HexPattern.fromAngles("eqqqqq", HexDir.EAST)));
-    public static final ActionRegistryEntry DECONSTRUCT_VEC = make("deconstruct_vec",
-        new OperationAction(HexPattern.fromAngles("qeeeee", HexDir.EAST)));
-    public static final ActionRegistryEntry COERCE_AXIAL = make("coerce_axial",
-        new ActionRegistryEntry(HexPattern.fromAngles("qqqqqaww", HexDir.NORTH_WEST), OpCoerceToAxial.INSTANCE));
-
-    // == Logic ==
-
-    public static final ActionRegistryEntry AND = make("and",
-        new OperationAction(HexPattern.fromAngles("wdw", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry OR = make("or",
-        new OperationAction(HexPattern.fromAngles("waw", HexDir.SOUTH_EAST)));
-    public static final ActionRegistryEntry NOT = make("not",
-        new OperationAction(HexPattern.fromAngles("dw", HexDir.NORTH_WEST)));
-    public static final ActionRegistryEntry XOR = make("xor",
-        new OperationAction(HexPattern.fromAngles("dwa", HexDir.NORTH_WEST)));
-    public static final ActionRegistryEntry GREATER = make("greater", new OperationAction(
-        HexPattern.fromAngles("e", HexDir.SOUTH_EAST))
-    );
-    public static final ActionRegistryEntry LESS = make("less", new OperationAction(
-        HexPattern.fromAngles("q", HexDir.SOUTH_WEST))
-    );
-    public static final ActionRegistryEntry GREATER_EQ = make("greater_eq", new OperationAction(
-        HexPattern.fromAngles("ee", HexDir.SOUTH_EAST))
-    );
-    public static final ActionRegistryEntry LESS_EQ = make("less_eq", new OperationAction(
-        HexPattern.fromAngles("qq", HexDir.SOUTH_WEST))
-    );
-    public static final ActionRegistryEntry EQUALS = make("equals",
-        new ActionRegistryEntry(HexPattern.fromAngles("ad", HexDir.EAST), new OpEquality(false)));
-    public static final ActionRegistryEntry NOT_EQUALS = make("not_equals",
-        new ActionRegistryEntry(HexPattern.fromAngles("da", HexDir.EAST), new OpEquality(true)));
-    public static final ActionRegistryEntry TYPE_EQUALS = make("type_equals",
-        new ActionRegistryEntry(HexPattern.fromAngles("wawdw", HexDir.EAST), new OpTypeEquality(false)));
-    public static final ActionRegistryEntry TYPE_NOT_EQUALS = make("type_not_equals",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdwaw", HexDir.EAST), new OpTypeEquality(true)));
-    public static final ActionRegistryEntry BOOL_COERCE = make("bool_coerce",
-        new ActionRegistryEntry(HexPattern.fromAngles("aw", HexDir.NORTH_EAST), OpCoerceToBool.INSTANCE));
-    public static final ActionRegistryEntry IF = make("if",
-        new ActionRegistryEntry(HexPattern.fromAngles("awdd", HexDir.SOUTH_EAST), OpBoolIf.INSTANCE));
-
-    public static final ActionRegistryEntry RANDOM = make("random",
-        new ActionRegistryEntry(HexPattern.fromAngles("eqqq", HexDir.NORTH_WEST), OpRandom.INSTANCE));
-
-    // == Advanced Math ==
-
-    public static final ActionRegistryEntry SIN = make("sin",
-        new OperationAction(HexPattern.fromAngles("qqqqqaa", HexDir.SOUTH_EAST)));
-    public static final ActionRegistryEntry COS = make("cos",
-        new OperationAction(HexPattern.fromAngles("qqqqqad", HexDir.SOUTH_EAST)));
-    public static final ActionRegistryEntry TAN = make("tan",
-        new OperationAction(HexPattern.fromAngles("wqqqqqadq", HexDir.SOUTH_WEST)));
-    public static final ActionRegistryEntry ARCSIN = make("arcsin",
-        new OperationAction(HexPattern.fromAngles("ddeeeee", HexDir.SOUTH_EAST)));
-    public static final ActionRegistryEntry ARCCOS = make("arccos",
-        new OperationAction(HexPattern.fromAngles("adeeeee", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry ARCTAN = make("arctan",
-        new OperationAction(HexPattern.fromAngles("eadeeeeew", HexDir.NORTH_EAST)));
-    public static final ActionRegistryEntry ARCTAN2 = make("arctan2",
-        new OperationAction(HexPattern.fromAngles("deadeeeeewd", HexDir.WEST)));
-    public static final ActionRegistryEntry LOGARITHM = make("logarithm",
-        new OperationAction(HexPattern.fromAngles("eqaqe", HexDir.NORTH_WEST)));
-    public static final ActionRegistryEntry MODULO = make("modulo",
-        new OperationAction(HexPattern.fromAngles("addwaad", HexDir.NORTH_EAST)));
-
-    // == Sets ==
-
-    public static final ActionRegistryEntry UNIQUE = make("unique",
-        new OperationAction(HexPattern.fromAngles("aweaqa", HexDir.NORTH_EAST)));
-
-    // == Spells ==
-
-    public static final ActionRegistryEntry PRINT = make("print",
-        new ActionRegistryEntry(HexPattern.fromAngles("de", HexDir.NORTH_EAST), OpPrint.INSTANCE));
-    public static final ActionRegistryEntry EXPLODE = make("explode",
-        new ActionRegistryEntry(HexPattern.fromAngles("aawaawaa", HexDir.EAST), new OpExplode(false)));
-    public static final ActionRegistryEntry EXPLODE$FIRE = make("explode/fire",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddwddwdd", HexDir.EAST), new OpExplode(true)));
-    public static final ActionRegistryEntry ADD_MOTION = make("add_motion",
-        new ActionRegistryEntry(HexPattern.fromAngles("awqqqwaqw", HexDir.SOUTH_WEST), OpAddMotion.INSTANCE));
-    public static final ActionRegistryEntry BLINK = make("blink",
-        new ActionRegistryEntry(HexPattern.fromAngles("awqqqwaq", HexDir.SOUTH_WEST), OpBlink.INSTANCE));
-    public static final ActionRegistryEntry BREAK_BLOCK = make("break_block",
-        new ActionRegistryEntry(HexPattern.fromAngles("qaqqqqq", HexDir.EAST), OpBreakBlock.INSTANCE));
-    public static final ActionRegistryEntry PLACE_BLOCK = make("place_block",
-        new ActionRegistryEntry(HexPattern.fromAngles("eeeeede", HexDir.SOUTH_WEST), OpPlaceBlock.INSTANCE));
-    public static final ActionRegistryEntry COLORIZE = make("colorize",
-        new ActionRegistryEntry(HexPattern.fromAngles("awddwqawqwawq", HexDir.EAST), OpColorize.INSTANCE));
-    public static final ActionRegistryEntry CYCLE_VARIANT = make("cycle_variant",
-        new ActionRegistryEntry(HexPattern.fromAngles("dwaawedwewdwe", HexDir.WEST), OpCycleVariant.INSTANCE));
-    public static final ActionRegistryEntry CREATE_WATER = make("create_water",
-        new ActionRegistryEntry(HexPattern.fromAngles("aqawqadaq", HexDir.SOUTH_EAST), new OpCreateFluid(
-            MediaConstants.DUST_UNIT,
-            Items.WATER_BUCKET,
-            Blocks.WATER_CAULDRON.defaultBlockState()
-                .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL),
-            Fluids.WATER)));
-    public static final ActionRegistryEntry DESTROY_WATER = make("destroy_water",
-        new ActionRegistryEntry(HexPattern.fromAngles("dedwedade", HexDir.SOUTH_WEST), OpDestroyFluid.INSTANCE));
-    public static final ActionRegistryEntry IGNITE = make("ignite",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaqawawa", HexDir.SOUTH_EAST), OpIgnite.INSTANCE));
-    public static final ActionRegistryEntry EXTINGUISH = make("extinguish",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddedwdwd", HexDir.SOUTH_WEST), OpExtinguish.INSTANCE));
-    public static final ActionRegistryEntry FALL_BLOCK = make("fall_block",
-        new ActionRegistryEntry(HexPattern.fromAngles("qaqqqwaw", HexDir.EAST), OpFallBlock.INSTANCE));
-    public static final ActionRegistryEntry SPAWN_PARTICLES = make("spawn_particles",
-        new ActionRegistryEntry(HexPattern.fromAngles("aedea", HexDir.EAST),
-            OpSpawnParticles.INSTANCE));
-    public static final ActionRegistryEntry SPAWN_BEZIER_PARTICLES = make("spawn_bezier_particles",
-        new ActionRegistryEntry(HexPattern.fromAngles("waeeeeaw", HexDir.EAST),
-            OpSpawnBezierParticles.INSTANCE));
-    public static final ActionRegistryEntry LIFE_BREED = make("life/breed",
-        new ActionRegistryEntry(HexPattern.fromAngles("waqwawwq", HexDir.EAST), OpLifeBreed.INSTANCE));
-    public static final ActionRegistryEntry LIFE_GROW = make("life/grow",
-        new ActionRegistryEntry(HexPattern.fromAngles("awwqwaw", HexDir.EAST), OpLifeGrow.INSTANCE));
-    public static final ActionRegistryEntry LIFE_EXCITE = make("life/excite",
-        new ActionRegistryEntry(HexPattern.fromAngles("awwqwaww", HexDir.EAST), OpLifeExcite.INSTANCE));
-    public static final ActionRegistryEntry LIFE_IDLE_TRANSFIGURATION = make("life/idle_transfiguration",
-        new ActionRegistryEntry(HexPattern.fromAngles("wawqwawwwdwdwawaw", HexDir.EAST),
-            OpIdleTransfiguration.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_WIND = make("domain/wind",
-        new ActionRegistryEntry(HexPattern.fromAngles("wqaawqaw", HexDir.EAST), OpCreateDomain.WIND));
-    public static final ActionRegistryEntry DOMAIN_FIRE = make("domain/fire",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdaaedwd", HexDir.EAST), OpCreateDomain.FIRE));
-    public static final ActionRegistryEntry DOMAIN_WATER = make("domain/water",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdaaeeeee", HexDir.EAST), OpCreateDomain.WATER));
-    public static final ActionRegistryEntry DOMAIN_EARTH = make("domain/earth",
-        new ActionRegistryEntry(HexPattern.fromAngles("wewdeewdd", HexDir.EAST), OpCreateDomain.EARTH));
-    public static final ActionRegistryEntry DOMAIN_EUCLID_PURIFICATION = make("domain/euclid_purification",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaqwawqq", HexDir.EAST), OpEuclidPurification.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_SARIEL_STRATEGY = make("domain/sariel_strategy",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaqqwaw", HexDir.EAST), OpSarielStrategy.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_HEI_WUCHANG_STRATEGY = make("domain/hei_wuchang_strategy",
-        new ActionRegistryEntry(HexPattern.fromAngles("wawaw", HexDir.EAST), OpHeiWuchangStrategy.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_BAI_WUCHANG_STRATEGY = make("domain/bai_wuchang_strategy",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdwdw", HexDir.EAST), OpBaiWuchangStrategy.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_MAHORAGA_PURIFICATION = make("domain/mahoraga_purification",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaqqqwwawq", HexDir.EAST), OpMahoragaPurification.INSTANCE));
-    public static final ActionRegistryEntry DOMAIN_ZONE_DISTILLATION = make("domain/zone_distillation",
-        new ActionRegistryEntry(HexPattern.fromAngles("aaqqwawa", HexDir.EAST), OpDomainZoneDistillation.INSTANCE));
-    public static final ActionRegistryEntry SPELLS_TRANSPOSE = make("spells/transpose",
-        new ActionRegistryEntry(HexPattern.fromAngles("wqaqwqaq", HexDir.EAST), OpTranspose.INSTANCE));
-    public static final ActionRegistryEntry INFINITE_VOID = make("infinite_void",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdwewdwawwaeaw", HexDir.EAST), OpInfiniteVoid.INSTANCE));
-    public static final ActionRegistryEntry CONJURE_BLOCK = make("conjure_block",
-        new ActionRegistryEntry(HexPattern.fromAngles("qqa", HexDir.NORTH_EAST), new OpConjureBlock(false)));
-    public static final ActionRegistryEntry CONJURE_LIGHT = make("conjure_light",
-        new ActionRegistryEntry(HexPattern.fromAngles("qqd", HexDir.NORTH_EAST), new OpConjureBlock(true)));
-    public static final ActionRegistryEntry BONEMEAL = make("bonemeal",
-        new ActionRegistryEntry(HexPattern.fromAngles("wqaqwawqaqw",
-            HexDir.NORTH_EAST), OpTheOnlyReasonAnyoneDownloadedPsi.INSTANCE));
-    public static final ActionRegistryEntry RECHARGE = make("recharge",
-        new ActionRegistryEntry(HexPattern.fromAngles("qqqqqwaeaeaeaeaea", HexDir.NORTH_WEST), OpRecharge.INSTANCE));
-    public static final ActionRegistryEntry ERASE = make("erase",
-        new ActionRegistryEntry(HexPattern.fromAngles("qdqawwaww", HexDir.EAST), OpErase.INSTANCE));
-    public static final ActionRegistryEntry PICKUP_ITEM = make("pickup_item",
-        new ActionRegistryEntry(HexPattern.fromAngles("deeeedw", HexDir.EAST), OpPickupItem.INSTANCE));
-    public static final ActionRegistryEntry GAIN_EXPERIENCE = make("gain_experience",
-        new ActionRegistryEntry(HexPattern.fromAngles("ddeqede", HexDir.EAST), OpGainExperience.INSTANCE));
-    public static final ActionRegistryEntry ADVANCED_PICKUP = make("advanced_pickup",
-        new ActionRegistryEntry(HexPattern.fromAngles("wadwd", HexDir.EAST), OpAdvancedPickup.INSTANCE));
     public static final ActionRegistryEntry EDIFY = make("edify",
         new ActionRegistryEntry(HexPattern.fromAngles("wqaqwd", HexDir.NORTH_EAST), OpEdifySapling.INSTANCE));
 
@@ -418,10 +190,6 @@ public class HexActions {
 
     public static final ActionRegistryEntry ALTIORA = make("flight",
         new ActionRegistryEntry(HexPattern.fromAngles("eawwaeawawaa", HexDir.NORTH_WEST), OpAltiora.INSTANCE));
-
-    public static final ActionRegistryEntry THREE_SUNS_ADRIFT = make("three_suns_adrift",
-        new ActionRegistryEntry(HexPattern.fromAngles("wdwwwdwwwdwewdwdw", HexDir.WEST),
-            new OpThreeSunsAdrift()));
 
 
     public static final ActionRegistryEntry CREATE_LAVA = make("create_lava",

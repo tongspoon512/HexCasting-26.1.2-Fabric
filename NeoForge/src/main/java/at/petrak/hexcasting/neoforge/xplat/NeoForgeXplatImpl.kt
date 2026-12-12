@@ -95,7 +95,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent
 import net.neoforged.neoforge.transfer.fluid.FluidResource
 import net.neoforged.neoforge.transfer.transaction.Transaction
-import ram.talia.moreiotas.api.casting.iota.StringIota
 import java.util.ArrayList
 import java.util.function.BiFunction
 import java.util.function.Supplier
@@ -216,8 +215,6 @@ class NeoForgeXplatImpl : IXplatAbstractions by DummyXplatAbstractions() {
             item === Items.PUMPKIN_PIE -> NeoStaticIotaHolder(stack) { s ->
                 DoubleIota(Math.PI * s.count)
             }
-            item === Items.WRITABLE_BOOK || item === Items.WRITTEN_BOOK ->
-                NeoStaticIotaHolder(stack) { s -> bookPages(s) }
             else -> null
         }
     }
@@ -234,21 +231,6 @@ class NeoForgeXplatImpl : IXplatAbstractions by DummyXplatAbstractions() {
 
     override fun findVariantHolder(stack: ItemStack): ADVariantItem? =
         if (stack.item is VariantItem) NeoVariantItem(stack) else null
-
-    /** MoreIotas：把成书的每一页读成一个字符串 iota，整体作为字符串列表。 */
-    private fun bookPages(stack: ItemStack): Iota? {
-        stack.get(DataComponents.WRITABLE_BOOK_CONTENT)?.let { writable ->
-            val list = ArrayList<Iota>()
-            writable.getPages(false).forEach { list.add(StringIota.makeUnchecked(it)) }
-            return ListIota(list)
-        }
-        stack.get(DataComponents.WRITTEN_BOOK_CONTENT)?.let { written ->
-            val list = ArrayList<Iota>()
-            written.getPages(false).forEach { list.add(StringIota.makeUnchecked(it.getString())) }
-            return ListIota(list)
-        }
-        return null
-    }
 
     override fun sendPacketToPlayer(target: net.minecraft.server.level.ServerPlayer, packet: IMessage) =
         NeoForgePacketHandler.sendToPlayer(target, packet)

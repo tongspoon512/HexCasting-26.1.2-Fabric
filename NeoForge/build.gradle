@@ -95,18 +95,6 @@ dependencies {
 
     // Patchouli（指南书）：26.1 已发布，运行时必需
     compileOnly files(rootProject.file('libs/patchouli-neoforge-26.1-94.jar'))
-
-    // Create（可选软依赖）：hexcreating 内容只在 Create 存在时注册。
-    // 实例中的 NeoForge 版 Create Adapted 使用上游包名 com.simibubi.create，Ponder 为 net.createmod.ponder。
-    def createNeoForgeJar = file(findProperty('createNeoForgeJar')
-        ?: "$homeDir/instances/versions/26.1.2-NeoForge/mods/create-adapted-26.1.2-1.31-public-external-assets.jar")
-    if (createNeoForgeJar.exists()) {
-        compileOnly files(createNeoForgeJar)
-    } else {
-        logger.warn("Create Adapted jar 未找到：${createNeoForgeJar}")
-    }
-    // Create Adapted 以 jarjar 内嵌 Ponder / Flywheel / Catnip，编译时需要展开后的类路径。
-    compileOnly fileTree(dir: rootProject.file("libs/create-adapted-deps"), include: '*.jar')
 }
 
 tasks.named("compileJava", JavaCompile) {

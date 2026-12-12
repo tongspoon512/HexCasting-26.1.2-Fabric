@@ -7,7 +7,6 @@ import at.petrak.hexcasting.api.mod.HexTags;
 import at.petrak.hexcasting.common.items.ItemJewelerHammer;
 import at.petrak.hexcasting.common.items.ItemLens;
 import at.petrak.hexcasting.common.items.ItemLoreFragment;
-import at.petrak.hexcasting.common.items.ItemScryingLensAssembly;
 import at.petrak.hexcasting.common.items.ItemStaff;
 import at.petrak.hexcasting.common.items.magic.*;
 import at.petrak.hexcasting.common.items.pigment.*;
@@ -77,10 +76,6 @@ public class HexItems {
     public static final ItemLens SCRYING_LENS = make("lens", new ItemLens(
         IXplatAbstractions.INSTANCE.addEquipSlotFabric(EquipmentSlot.HEAD)
             .stacksTo(1).setId(itemKey("lens"))));
-
-    public static final ItemScryingLensAssembly LENS_ASSEMBLY = make("lens_assembly",
-        new ItemScryingLensAssembly(unstackable().rarity(Rarity.UNCOMMON)
-            .setId(itemKey("lens_assembly"))));
 
     public static final ItemAbacus ABACUS = make("abacus", new ItemAbacus(unstackable().setId(itemKey("abacus"))));
     public static final ItemThoughtKnot THOUGHT_KNOT = make("thought_knot", new ItemThoughtKnot(unstackable().setId(itemKey("thought_knot"))));
@@ -161,8 +156,6 @@ public class HexItems {
             .food(new FoodProperties.Builder().nutrition(20).saturationModifier(1f).alwaysEdible().build()).setId(itemKey("creative_unlocker"))));
 
     /** 缓释锯：已启迪的玩家带在物品栏中时，禁止以消耗生命值为代价施法。 */
-    public static final Item SLOW_RELEASE_SAW = make("slow_release_saw",
-        new Item(unstackable().rarity(Rarity.UNCOMMON).setId(itemKey("slow_release_saw"))));
 
     //
 

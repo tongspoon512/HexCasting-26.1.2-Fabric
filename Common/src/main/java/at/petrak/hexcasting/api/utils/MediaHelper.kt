@@ -6,7 +6,6 @@ import at.petrak.hexcasting.api.HexAPI
 import at.petrak.hexcasting.api.addldata.ADMediaHolder
 import at.petrak.hexcasting.api.misc.DiscoveryHandlers
 import at.petrak.hexcasting.xplat.IXplatAbstractions
-import gay.`object`.hexdebug.media.PersonalManaHolder
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.ARGB
 import net.minecraft.util.Mth
@@ -74,12 +73,6 @@ fun scanPlayerForMediaStuff(player: ServerPlayer): List<ADMediaHolder> {
         if (holder?.canProvide() == true) {
             sources.add(holder)
         }
-    }
-
-    // HexDebug's personal pool always has the highest consumption priority, so it belongs in the
-    // list before sorting; the subsequent sort + reverse puts it first.
-    if (PersonalManaHolder.enablesManaForPlayer(player)) {
-        PersonalManaHolder.get(player)?.let { sources.add(it) }
     }
 
     sources.sortWith(::compareMediaItem)

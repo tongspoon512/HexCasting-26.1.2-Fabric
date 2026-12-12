@@ -4,7 +4,6 @@ import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.item.IotaHolderItem;
 import at.petrak.hexcasting.api.mod.HexConfig;
 import at.petrak.hexcasting.api.utils.NBTHelper;
-import at.petrak.hexcasting.client.gui.GridSpacingScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.NbtUtils;
@@ -27,10 +26,6 @@ import java.util.List;
  */
 public final class ClientItemHooks {
     private ClientItemHooks() {
-    }
-
-    public static void openGridSpacing() {
-        Minecraft.getInstance().setScreen(new GridSpacingScreen());
     }
 
     @Nullable

@@ -1,7 +1,0 @@
-{
-    "parent": "block/cube_column", 
-    "textures": {
-        "end": "create:block/brass_casing",
-        "side": "hexcreating:block/analytical_engine/analytical_engine_alu_2"
-    }
-}

@@ -25,15 +25,6 @@ import at.petrak.hexcasting.common.misc.PatternTooltip
 import at.petrak.hexcasting.interop.HexInterop
 import at.petrak.hexcasting.neoforge.NeoForgeHexInitializer
 import at.petrak.hexcasting.neoforge.network.NeoForgePacketHandler
-import gay.`object`.hexdebug.HexDebug
-import gay.`object`.hexdebug.HexDebugRegistry
-import gay.`object`.hexdebug.client.PersonalMediaHud
-import gay.`object`.hexdebug.gui.splicing.SplicingTableScreen
-import miyucomics.hexcassettes.client.CassetteScreen
-import miyucomics.hexcassettes.network.MsgCassetteSyncRequestC2S
-import pub.pigeon.yggdyy.hexcreating.HexCreatingCompat
-import pub.pigeon.yggdyy.hexcreating.client.HexCreatingClientCompat
-import pub.pigeon.yggdyy.hexcreating.client.HexCreatingClientRegistration
 import net.minecraft.client.Minecraft
 import net.minecraft.client.particle.ParticleProvider
 import net.minecraft.client.particle.SpriteSet
@@ -67,17 +58,10 @@ import java.util.function.Function
  */
 object NeoForgeClientSetup {
     private val SCRYING_LENS_OVERLAY = HexAPI.modLoc("scrying_lens_overlay")
-    private val PERSONAL_MEDIA_BAR = HexDebug.id("personal_media_bar")
 
     fun register(modBus: IEventBus) {
         modBus.addListener(RegisterKeyMappingsEvent::class.java) { event ->
             Keybinds.ALL_BINDS.forEach(event::register)
-        }
-
-        modBus.addListener(RegisterMenuScreensEvent::class.java) { event ->
-            event.register(HexDebugRegistry.SPLICING_TABLE_MENU) { menu, inv, title ->
-                SplicingTableScreen(menu, inv, title)
-            }
         }
 
         // 26.1 的物品模型是数据驱动的；这些属性/tint 的 codec 必须注册，否则
@@ -120,15 +104,6 @@ object NeoForgeClientSetup {
             event.registerBlockEntityRenderer(HexBlockEntities.QUENCHED_ALLAY_BRICKS_SMALL_TILE) {
                 BlockEntityQuenchedAllayRenderer(it)
             }
-            if (HexCreatingCompat.isCreateLoaded()) {
-                HexCreatingClientRegistration.registerRenderers(event)
-            }
-        }
-
-        modBus.addListener(RegisterFluidModelsEvent::class.java) { event ->
-            if (HexCreatingCompat.isCreateLoaded()) {
-                HexCreatingClientRegistration.registerFluidModels(event)
-            }
         }
 
         modBus.addListener(EntityRenderersEvent.RegisterLayerDefinitions::class.java) { event ->
@@ -138,9 +113,6 @@ object NeoForgeClientSetup {
         modBus.addListener(RegisterGuiLayersEvent::class.java) { event ->
             event.registerAboveAll(SCRYING_LENS_OVERLAY) { graphics, delta ->
                 HexAdditionalRenderers.overlayGui(graphics, delta.getGameTimeDeltaPartialTick(false))
-            }
-            event.registerAboveAll(PERSONAL_MEDIA_BAR) { graphics, _ ->
-                PersonalMediaHud.render(graphics)
             }
         }
 
@@ -163,7 +135,6 @@ object NeoForgeClientSetup {
         modBus.addListener(FMLClientSetupEvent::class.java) {
             RegisterClientStuff.init()
             HexInterop.clientInit()
-            HexCreatingClientCompat.init()
         }
 
         registerGameEvents()
@@ -184,13 +155,6 @@ object NeoForgeClientSetup {
             ClientTickCounter.clientTickEnd()
             Keybinds.clientTickEnd()
             ShiftScrollListener.clientTickEnd()
-
-            val minecraft = Minecraft.getInstance()
-            while (Keybinds.openCassettes.consumeClick()) {
-                if (minecraft.screen == null) {
-                    minecraft.setScreen(CassetteScreen())
-                }
-            }
         }
 
         bus.addListener(InputEvent.MouseScrollingEvent::class.java) { event ->
@@ -204,8 +168,6 @@ object NeoForgeClientSetup {
                 PatternRegistryManifest.processRegistry(null)
                 NeoForgeHexInitializer.patternRegistryIsProcessed = true
             }
-            // 登录后向服务端请求一次磁带状态
-            NeoForgePacketHandler.sendToServer(MsgCassetteSyncRequestC2S())
         }
     }
 }

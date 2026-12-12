@@ -6,7 +6,7 @@ Hex Casting 的 **Minecraft 26.1.2（Fabric / NeoForge 双平台）** 移植分�
 
 本仓库基于上游 0.11.4 代码，把 1.20.1 时代的实现迁移到 26.1 的新 API 体系：官方名直出（无混淆、无 remap）、Java 25、渲染走 render state / submit 管线、网络走 payload 体系。`Common` 为共享实现，`Fabric` 与 `NeoForge` 各自只保留平台接线、mixin 与资源条件。
 
-在此基础上，本分支还移植了 [HexDebug](https://github.com/object-Object/HexDebug) 的**剪接台（Splicing Table）**，用于在游戏内直接编辑 iota 列表。
+> **26.1.2 拆分说明**：所有非上游内容（HexDebug 剪接台、HexCassettes 磁带、MoreIotas、HexCreating、领域/生活等自有法术、探知透镜组、缓释锯、Hexcessible 施法界面、HexParse、自有配置项）已从本仓库移出，成为独立仓库 **[HexSpoon](https://github.com/tongspoon512/hexspoon)**（目录与本体并列：`../hexspoon`）。本 jar 现在只包含 HexCasting 上游内容，需要这些玩法请同时安装 HexSpoon。
 
 > **个人移植项目声明**
 >
@@ -16,6 +16,25 @@ Hex Casting 的 **Minecraft 26.1.2（Fabric / NeoForge 双平台）** 移植分�
 > - 上游项目本身请以各自官方仓库与文档为准；本仓库只保证「能在 26.1.2 上跑起来」。
 > - 仅供个人存档与继续移植使用，并非官方发布版本。遇到问题时请附上完整日志。
 > - 上游的 GitHub Actions 工作流（`build_docs.yml`、`pr.yml`）已从本仓库移除，本分支不使用上游 CI。
+
+## 内容拆分：HexSpoon
+
+非上游玩法已抽离到独立仓库 **[HexSpoon](https://github.com/tongspoon512/hexspoon)**（与本体并列的 `../hexspoon`，mod id `hexspoon`，Fabric + NeoForge 双端），并改为依赖本仓库产出的 HexCasting jar：
+
+| 原本在本仓库 | 现在的位置 |
+| --- | --- |
+| `gay.object.hexdebug`（剪接台、个人媒质、调度） | `hexspoon/*/src/main/java/gay/object/hexdebug` |
+| `miyucomics.hexcassettes`（磁带） | `hexspoon/*/src/main/java/miyucomics/hexcassettes` |
+| `ram.talia.moreiotas`（MoreIotas） | `hexspoon/*/src/main/java/ram/talia/moreiotas` |
+| `pub.pigeon.yggdyy.hexcreating`（Create 联动） | `hexspoon/*/src/main/java/pub/pigeon/yggdyy/hexcreating` |
+| 领域/生活/粒子/移形换位/无下限等法术 | `hexspoon/Common/.../common/casting/actions/spells`、`api/casting/area` |
+| 探知透镜组、缓释锯、网格间距界面 | `hexspoon/Common/.../common/items`、`client/gui` |
+| Hexcessible 施法界面（键盘/补全/别名） | `hexspoon/Common/.../dev/hexspoon/client/gui/HexSpoonSpellcastingScreen.kt` |
+| HexParse（`/hexparse` 与剪贴板） | `hexspoon/Common/.../common/lib/hexparse` |
+| 指南书中附属/自有内容书页（除 Pehkui） | `hexspoon/Common/src/main/resources/assets/hexcasting/patchouli_books/thehexbook` |
+| 自有配置项 | HexSpoon 仓库的 Cloth Config（`config/hexspoon/*.json`） |
+
+深度耦合点改由 HexSpoon 通过 Mixin 注入本仓库的 `PlayerBasedCastEnv`、`CastingEnvironment`、`MediaHelper`、`ClientMessageHandlers` 等类，本仓库不再反向依赖附属代码。
 
 ## 状态一览
 
@@ -30,7 +49,7 @@ Hex Casting 的 **Minecraft 26.1.2（Fabric / NeoForge 双平台）** 移植分�
 
 `Common` 为共享源码，`Fabric/build.gradle` 与 `NeoForge/build.gradle` 分别把它并入各自的 `compileJava`，因此 `Common` 不是独立的编译产物。`settings.gradle` 当前纳入 `Common`、`Fabric`、`NeoForge` 三个模块。
 
-## 特色改动
+## 特色改动（拆分前存档，实现已移入 hexspoon）
 
 ### 1. 剪接台（移植自 HexDebug）
 
@@ -346,17 +365,12 @@ NeoForge 默认使用本机实例中的 patched jar 进行离线编译，可用 
 
 ```
 Common/    平台无关代码：API、施法 VM、方块/物品/实体、数据生成、mixin、客户端 GUI
-           └─ gay/object/hexdebug/  HexDebug 移植：media（个人媒质）、actions（图案）、ext（静默环境）
 Fabric/    平台实现：入口、网络、CCA 组件、事件、interop、datagen 接线
-           └─ gay/object/hexdebug/  剪接台（方块、菜单、GUI、网络、数据模型）与 HUD
-           └─ pub/pigeon/yggdyy/hexcreating/  Create-Fly 联动（com.zurrtum.create）
 NeoForge/  平台实现：入口、注册、网络、能力、事件、平台 mixin
            └─ at/petrak/hexcasting/neoforge/  入口、客户端初始化、mixin、xplat、存储
-           └─ pub/pigeon/yggdyy/hexcreating/  Create 6 联动（com.simibubi.create）
-           └─ ram/talia/moreiotas/neoforge/、miyucomics/hexcassettes/、gay/object/hexdebug/ 附属模组平台侧
+hexspoon/  独立附属模组 HexSpoon（自己的 Common/Fabric/NeoForge 三个子工程）
 Forge/     旧 1.20.1 平台，已移除；当前仅维护 Fabric 与 NeoForge
 doc/       原版文档源
-hexparse/  HexParse 文本法术文档（连锁挖掘等）与项目架构表
 ```
 
 ## 26.1 移植要点

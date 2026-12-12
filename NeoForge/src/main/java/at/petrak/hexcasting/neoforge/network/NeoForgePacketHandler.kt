@@ -10,19 +10,8 @@ import at.petrak.hexcasting.common.msgs.MsgNewSpellPatternS2C
 import at.petrak.hexcasting.common.msgs.MsgNewSpiralPatternsS2C
 import at.petrak.hexcasting.common.msgs.MsgNewWallScrollS2C
 import at.petrak.hexcasting.common.msgs.MsgOpenSpellGuiS2C
-import at.petrak.hexcasting.common.msgs.MsgPullClipboardS2C
-import at.petrak.hexcasting.common.msgs.MsgPushClipboardC2S
 import at.petrak.hexcasting.common.msgs.MsgRecalcWallScrollDisplayS2C
 import at.petrak.hexcasting.common.msgs.MsgShiftScrollC2S
-import gay.`object`.hexdebug.networking.MsgSplicingTableActionC2S
-import gay.`object`.hexdebug.networking.MsgSplicingTableDrawPatternC2S
-import gay.`object`.hexdebug.networking.MsgSplicingTableGetDataC2S
-import gay.`object`.hexdebug.networking.MsgSplicingTableNewDataS2C
-import gay.`object`.hexdebug.networking.MsgSplicingTableSelectC2S
-import gay.`object`.hexdebug.networking.MsgSplicingTableViewC2S
-import miyucomics.hexcassettes.network.MsgCassetteRemoveC2S
-import miyucomics.hexcassettes.network.MsgCassetteSyncRequestC2S
-import miyucomics.hexcassettes.network.MsgCassetteSyncS2C
 import io.netty.buffer.Unpooled
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -73,7 +62,6 @@ object NeoForgePacketHandler {
     private val DECODERS: Map<Identifier, Decoder> = mapOf(
         MsgNewSpellPatternC2S.ID to { MsgNewSpellPatternC2S.deserialize(it) },
         MsgShiftScrollC2S.ID to { MsgShiftScrollC2S.deserialize(it) },
-        MsgPushClipboardC2S.ID to { MsgPushClipboardC2S.deserialize(it) },
         MsgNewSpellPatternS2C.ID to { MsgNewSpellPatternS2C.deserialize(it) },
         MsgCastParticleS2C.ID to { MsgCastParticleS2C.deserialize(it) },
         MsgOpenSpellGuiS2C.ID to { MsgOpenSpellGuiS2C.deserialize(it) },
@@ -82,16 +70,6 @@ object NeoForgePacketHandler {
         MsgRecalcWallScrollDisplayS2C.ID to { MsgRecalcWallScrollDisplayS2C.deserialize(it) },
         MsgNewSpiralPatternsS2C.ID to { MsgNewSpiralPatternsS2C.deserialize(it) },
         MsgClearSpiralPatternsS2C.ID to { MsgClearSpiralPatternsS2C.deserialize(it) },
-        MsgPullClipboardS2C.ID to { MsgPullClipboardS2C.deserialize(it) },
-        MsgSplicingTableGetDataC2S.ID to { MsgSplicingTableGetDataC2S.deserialize(it) },
-        MsgSplicingTableSelectC2S.ID to { MsgSplicingTableSelectC2S.deserialize(it) },
-        MsgSplicingTableViewC2S.ID to { MsgSplicingTableViewC2S.deserialize(it) },
-        MsgSplicingTableActionC2S.ID to { MsgSplicingTableActionC2S.deserialize(it) },
-        MsgSplicingTableDrawPatternC2S.ID to { MsgSplicingTableDrawPatternC2S.deserialize(it) },
-        MsgSplicingTableNewDataS2C.ID to { MsgSplicingTableNewDataS2C.deserialize(it) },
-        MsgCassetteSyncS2C.ID to { MsgCassetteSyncS2C.deserialize(it) },
-        MsgCassetteRemoveC2S.ID to { MsgCassetteRemoveC2S.deserialize(it) },
-        MsgCassetteSyncRequestC2S.ID to { MsgCassetteSyncRequestC2S.deserialize(it) },
     )
 
     fun init(modBus: IEventBus) {
@@ -120,14 +98,6 @@ object NeoForgePacketHandler {
             when (msg) {
                 is MsgNewSpellPatternC2S -> msg.handle(server, player)
                 is MsgShiftScrollC2S -> msg.handle(server, player)
-                is MsgPushClipboardC2S -> MsgPushClipboardC2S.handle(player, msg)
-                is MsgSplicingTableGetDataC2S -> MsgSplicingTableGetDataC2S.handle(player)
-                is MsgSplicingTableSelectC2S -> MsgSplicingTableSelectC2S.handle(player, msg)
-                is MsgSplicingTableViewC2S -> MsgSplicingTableViewC2S.handle(player, msg)
-                is MsgSplicingTableActionC2S -> MsgSplicingTableActionC2S.handle(player, msg)
-                is MsgSplicingTableDrawPatternC2S -> MsgSplicingTableDrawPatternC2S.handle(player, msg)
-                is MsgCassetteRemoveC2S -> MsgCassetteRemoveC2S.handle(player, msg)
-                is MsgCassetteSyncRequestC2S -> MsgCassetteSyncRequestC2S.handle(player)
             }
         }
     }
@@ -143,9 +113,6 @@ object NeoForgePacketHandler {
             is MsgRecalcWallScrollDisplayS2C -> MsgRecalcWallScrollDisplayS2C.handle(msg)
             is MsgNewSpiralPatternsS2C -> MsgNewSpiralPatternsS2C.handle(msg)
             is MsgClearSpiralPatternsS2C -> MsgClearSpiralPatternsS2C.handle(msg)
-            is MsgPullClipboardS2C -> MsgPullClipboardS2C.handle(msg)
-            is MsgSplicingTableNewDataS2C -> MsgSplicingTableNewDataS2C.handle(msg)
-            is MsgCassetteSyncS2C -> MsgCassetteSyncS2C.handle(msg)
         }
     }
 

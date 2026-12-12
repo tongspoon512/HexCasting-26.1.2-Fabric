@@ -56,43 +56,15 @@ public class HexConfig {
       
         boolean staticActiveSlates();
 
-        /**
-         * Multiplier on the distance between adjacent hex grid dots in the spellcasting screen.
-         * 1.0 is the vanilla sizing; larger values spread the grid out, smaller values tighten it.
-         */
-        default double gridSpacing() {
-            return DEFAULT_GRID_SPACING;
-        }
-
-        /**
-         * Updates the grid spacing multiplier. Implementations that own a writable config file
-         * should persist the value; read-only implementations may ignore it.
-         */
-        default void setGridSpacing(double spacing) {
-        }
-
-        /** How many patterns the Ctrl+Space autocomplete list shows at once. */
-        default int patternAutocompleteCount() {
-            return DEFAULT_PATTERN_AUTOCOMPLETE_COUNT;
-        }
-
-        /** Whether the autocomplete list appends the guidebook args/description of the selection. */
-        default boolean showPatternDocsInAutocomplete() {
-            return DEFAULT_SHOW_PATTERN_DOCS_IN_AUTOCOMPLETE;
-        }
-
         boolean DEFAULT_CTRL_TOGGLES_OFF_STROKE_ORDER = false;
         boolean DEFAULT_DISABLE_INWORLD_SCROLLING = false;
         boolean DEFAULT_INVERT_SPELLBOOK_SCROLL = false;
         boolean DEFAULT_INVERT_ABACUS_SCROLL = false;
         double DEFAULT_GRID_SNAP_THRESHOLD = 0.5;
-        double DEFAULT_GRID_SPACING = 1.0;
         boolean DEFAULT_CLICKING_TOGGLES_DRAWING = false;
         boolean DEFAULT_ALWAYS_SHOW_LIST_COMMAS = false;
         boolean DEFAULT_ADVANCED_TOOLTIPS_SHOWS_IOTA_NBT = false;
         boolean DEFAULT_STATIC_ACTIVE_SLATES = false;
-        int DEFAULT_PATTERN_AUTOCOMPLETE_COUNT = 5;
-        boolean DEFAULT_SHOW_PATTERN_DOCS_IN_AUTOCOMPLETE = true;
     }
 
     public interface ServerConfigAccess {
@@ -129,70 +101,11 @@ public class HexConfig {
         double DEFAULT_TRADER_SCROLL_CHANCE = 0.2;
         boolean DEFAULT_GREATER_TELEPORT_SPLATS_ITEMS = true;
 
-        // --- Hexcassettes ---
-        int DEFAULT_MAX_CASSETTES = 6;
-
-        default int maxCassettes() {
-            return DEFAULT_MAX_CASSETTES;
-        }
-
         boolean DEFAULT_VILLAGERS_DISLIKE_MIND_MURDER = true;
 
         List<String> DEFAULT_DIM_TP_DENYLIST = List.of("twilightforest:twilight_forest");
 
         boolean DEFAULT_TRUE_NAME_HAS_AMBIT = true;
-
-        // --- HexDebug personal media pool ---
-        boolean DEFAULT_PERSONAL_MEDIA_POOL = true;
-        int DEFAULT_PERSONAL_MEDIA_MAX = (int) (10 * MediaConstants.CRYSTAL_UNIT);
-        int DEFAULT_PERSONAL_MEDIA_REGEN_STEP = (int) MediaConstants.SHARD_UNIT;
-        int DEFAULT_PERSONAL_MEDIA_REGEN_INTERVAL = 20;
-        boolean DEFAULT_PERSONAL_MEDIA_AFTER_ENLIGHTENED = true;
-        boolean DEFAULT_ENABLES_MIND_ENV_ACTIONS = true;
-        boolean DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS = false;
-        boolean DEFAULT_SHOW_DELAYED_SPELL_ERRORS = true;
-
-        // --- MoreIotas ---
-        int DEFAULT_MAX_MATRIX_SIZE = 144;
-        int MIN_MAX_MATRIX_SIZE = 3;
-        int MAX_MAX_MATRIX_SIZE = 512;
-        int DEFAULT_MAX_STRING_LENGTH = 1728;
-        int MIN_MAX_STRING_LENGTH = 1;
-        int MAX_MAX_STRING_LENGTH = 32768;
-        double DEFAULT_SET_BLOCK_STRING_COST = 0.01;
-        double DEFAULT_NAME_COST = 0.01;
-
-        default int maxMatrixSize() {
-            return DEFAULT_MAX_MATRIX_SIZE;
-        }
-
-        default int maxStringLength() {
-            return DEFAULT_MAX_STRING_LENGTH;
-        }
-
-        default double setBlockStringCost() {
-            return DEFAULT_SET_BLOCK_STRING_COST;
-        }
-
-        default double nameCost() {
-            return DEFAULT_NAME_COST;
-        }
-
-        /** 无为转变的白名单；为空表示所有非免疫生物都适用。 */
-        default List<String> idleTransfigurationWhitelist() {
-            return List.of();
-        }
-
-        /** 无为转变的免疫生物；凋灵与末影龙在代码中额外硬编码免疫。 */
-        default List<String> idleTransfigurationBlacklist() {
-            return DEFAULT_IDLE_TRANSFIGURATION_BLACKLIST;
-        }
-
-        List<String> DEFAULT_IDLE_TRANSFIGURATION_BLACKLIST = List.of(
-            "minecraft:wither",
-            "minecraft:ender_dragon",
-            "minecraft:warden",
-            "minecraft:elder_guardian");
 
         default ToolMaterial opBreakHarvestLevel() {
             return switch (this.opBreakHarvestLevelBecauseForgeThoughtItWasAGoodIdeaToImplementHarvestTiersUsingAnHonestToGodTopoSort()) {
@@ -205,42 +118,6 @@ public class HexConfig {
             };
         }
 
-        default boolean personalMediaPool() {
-            return DEFAULT_PERSONAL_MEDIA_POOL;
-        }
-
-        default int personalMediaMax() {
-            return DEFAULT_PERSONAL_MEDIA_MAX;
-        }
-
-        default int personalMediaRegenStep() {
-            return DEFAULT_PERSONAL_MEDIA_REGEN_STEP;
-        }
-
-        default int personalMediaRegenInterval() {
-            return DEFAULT_PERSONAL_MEDIA_REGEN_INTERVAL;
-        }
-
-        default boolean personalMediaAfterEnlightened() {
-            return DEFAULT_PERSONAL_MEDIA_AFTER_ENLIGHTENED;
-        }
-
-        default boolean enablesMindEnvActions() {
-            return DEFAULT_ENABLES_MIND_ENV_ACTIONS;
-        }
-
-        default boolean bypassesSilencedEnvRestrictions() {
-            return DEFAULT_BYPASSES_SILENCED_ENV_RESTRICTIONS;
-        }
-
-        /**
-         * Whether delayed spells report mishaps/exceptions to the caster. Only matters when the
-         * silenced casting environment is in use; {@link #bypassesSilencedEnvRestrictions()} takes
-         * precedence and shows everything.
-         */
-        default boolean showDelayedSpellErrors() {
-            return DEFAULT_SHOW_DELAYED_SPELL_ERRORS;
-        }
     }
 
     // Simple extensions for resource location configs

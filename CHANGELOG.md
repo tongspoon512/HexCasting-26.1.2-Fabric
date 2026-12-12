@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_38` - 2026-12-12
+
+### Changed
+
+- 仓库拆分：HexDebug 剪接台、HexCassettes 磁带、MoreIotas、HexCreating、领域/生活/粒子等自有法术、探知透镜组、缓释锯、Hexcessible 施法界面、HexParse 以及全部自有配置项迁出为独立仓库 **HexSpoon**（mod id `hexspoon`，Fabric + NeoForge 双端）。本 jar 现在只包含 HexCasting 上游内容，需要这些玩法请同时安装 HexSpoon。
+- 指南书中除 Pehkui 外的附属与自有内容书页随玩法迁移到 HexSpoon，安装后自动合并进同一本咒法学指南书。
+- README 与模组页面文案更新为「本体 + HexSpoon」的依赖关系。
+
+### Removed
+
+- 删除四个附属包（`gay.object.hexdebug`、`miyucomics.hexcassettes`、`ram.talia.moreiotas`、`pub.pigeon.yggdyy.hexcreating`）及其资源、注册接线、网络通道与配置界面。
+- 删除 `hexcasting:lens_assembly`、`hexcasting:slow_release_saw` 等自有物品与对应配方、模型。
+- 删除 `HexConfig` 中 `maxCassettes`、`personalMedia*`、`enablesMindEnvActions`、`bypassesSilencedEnvRestrictions`、`showDelayedSpellErrors`、`maxMatrixSize`、`maxStringLength`、`setBlockStringCost`、`nameCost`、`gridSpacing`、`patternAutocompleteCount`、`showPatternDocsInAutocomplete`、`idleTransfiguration*` 等自有配置项。
+
 ## `0.11.4-build_37` - 2026-12-11
 
 ### Added
