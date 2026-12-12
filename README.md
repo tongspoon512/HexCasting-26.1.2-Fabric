@@ -39,6 +39,29 @@ Hex Casting 的 **Minecraft 26.1.2（Fabric / NeoForge 双平台）** 移植分�
 - **mixin 配置**：`hexplat.mixins.json`（Common 共享）、`hexcasting.neoforge.mixins.json`（Altiora 翅膀层、咒术粒子渲染顺序）。最后者不能命名为 `neoforge.mixins.json`，否则会与 NeoForge 内置配置同名冲突并在启动阶段报 `ModLoadingException`。
 - **26.1 能力与事件**：物品模型属性、物品/方块 tint、鼠标滚轮、粒子等改用 NeoForge 公开事件，不再复制 Fabric 的客户端注入 mixin。
 
+## 内联图案（Inline）
+
+聊天、物品提示、物品名等界面文本可以直接写出图案，渲染时显示为真实的咒法图案图标，而不是文字。支持的写法（方向 + 角度签名，外层括号可以是 `{}`、`<>`、`[]`、`()`）：
+
+```text
+{west aqw}  <south qqqqq>  [east aqaa]  (north aw)
+```
+
+- 方向名大小写不敏感，允许 `_`（如 `north_east`）；`HexPattern` 前缀可省略；`\` 开头表示转义，按原文显示。
+- 签名后可跟尺寸修饰符：`+` 表示 2 倍、`!` 表示 1.5 倍。
+- 悬停会显示写入该图案的卷轴物品与图案名；点击复制 `HexPattern#toString` 文本。
+- 卷轴、石板物品的图标上也会叠加对应图案预览。
+
+实现要点（[interop/inline](Common/src/main/java/at/petrak/hexcasting/interop/inline)）：
+
+1. **匹配**：[HexPatternMatcher](Common/src/main/java/at/petrak/hexcasting/interop/inline/HexPatternMatcher.java) 以正则解析上述文本，转换为 `HexPattern` 并包装成 `InlinePatternData`；`HexInterop` 在公共端注册数据类型，客户端注册匹配器与渲染器。
+2. **图案放进字体描述**：26.1 的 `Style` 是定值类，Inline 原有的 style component 机制不可用。这里把图案编码进原版 `FontDescription.Resource` 的 id（`hexcasting:inline_pattern/<方向>/<签名>`，空签名记作 `_`），文本组件仍可由原版 codec 正常序列化并跨网络传输。
+3. **占位符与字形**：匹配到的整段文字折叠为私有区占位符 `\uE000`，[MixinFontInline](Common/src/main/java/at/petrak/hexcasting/mixin/client/MixinFontInline.java) 拦截 `Font#getGlyphSource`，命中该 id 时返回按图案构建的 `GlyphSource`；绘制与测量走同一入口，因此 `StringSplitter` 计算宽度时也按图案实际宽度排版。
+4. **文本入口**：[MixinGuiTextRenderStateInline](Common/src/main/java/at/petrak/hexcasting/mixin/client/MixinGuiTextRenderStateInline.java) 在 `GuiTextRenderState` 构造时改写文本序列，聊天、提示框、物品名等所有 GUI 文本都会先经过 [InlineTextProcessor](Common/src/main/java/at/petrak/hexcasting/interop/inline/InlineTextProcessor.java) 的合并与替换。
+5. **物品叠加**：卷轴（小/中/大）与石板通过 `ItemOverlayRenderer` 挂载 [HexPatternOverlayRenderer](Common/src/main/java/at/petrak/hexcasting/interop/inline/HexPatternOverlayRenderer.java)，在图标上绘制图案。
+
+限制：只处理 GUI 文本；告示牌、名字标签等世界空间文本不生效。Inline 的其余能力（物品/实体/头像匹配、叠加渲染等）未移植。
+
 ## 安装
 
 ### Fabric
