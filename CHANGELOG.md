@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## `0.11.4-build_39` - 2026-12-12
+
+### Fixed
+
+- 恢复拆分时误删的四个法术环图案注册（`hexcasting:circle/impetus_pos`、`hexcasting:circle/impetus_dir`、`hexcasting:circle/bounds/min`、`hexcasting:circle/bounds/max`）。此前指南书会因书页找不到这些图案而整本加载失败（`Error loading and compiling book hexcasting:thehexbook`）。
+
+### Changed
+
+- 磁带播放快捷键（`key.hexcassettes.ponder_cassette`）的注册改由 HexSpoon 负责，本体 `Keybinds` 不再注册该键位，修复与 HexSpoon 同时安装时的重复键位崩溃。
+
 ## `0.11.4-build_38` - 2026-12-12
 
 ### Changed

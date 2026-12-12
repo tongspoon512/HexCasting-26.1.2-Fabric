@@ -103,6 +103,18 @@ public class HexActions {
         new ActionRegistryEntry(HexPattern.fromAngles("weaqa", HexDir.EAST), OpEntityRaycast.INSTANCE));
     public static final ActionRegistryEntry GET_MEDIA = make("get_media",
         new ActionRegistryEntry(HexPattern.fromAngles("dde", HexDir.WEST), OpGetMedia.INSTANCE));
+
+    // == spell circle getters ==
+
+    public static final ActionRegistryEntry CIRCLE$IMPETUS_POST = make("circle/impetus_pos",
+        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqae", HexDir.SOUTH_WEST), OpImpetusPos.INSTANCE));
+    public static final ActionRegistryEntry CIRCLE$IMPETUS_DIR = make("circle/impetus_dir",
+        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqaewede", HexDir.SOUTH_WEST), OpImpetusDir.INSTANCE));
+    public static final ActionRegistryEntry CIRCLE$BOUNDS$MIN = make("circle/bounds/min",
+        new ActionRegistryEntry(HexPattern.fromAngles("eaqwqaewdd", HexDir.SOUTH_WEST), new OpCircleBounds(false)));
+    public static final ActionRegistryEntry CIRCLE$BOUNDS$MAX = make("circle/bounds/max",
+        new ActionRegistryEntry(HexPattern.fromAngles("aqwqawaaqa", HexDir.WEST), new OpCircleBounds(true)));
+
     public static final ActionRegistryEntry EDIFY = make("edify",
         new ActionRegistryEntry(HexPattern.fromAngles("wqaqwd", HexDir.NORTH_EAST), OpEdifySapling.INSTANCE));
 
