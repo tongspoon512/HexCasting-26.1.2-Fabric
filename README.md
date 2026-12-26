@@ -175,7 +175,7 @@ doc/       原版文档源
 ## 玩法与文档
 
 - 原版在线手册：https://hexcasting.hexxy.media/
-- 项目架构与源码导航：[hexparse/项目架构表.md](hexparse/项目架构表.md)
+- 项目架构与源码导航：[hexparse/项目架构表.md](https://github.com/tongspoon512/hexspoon/blob/main/hexparse/项目架构表.md)（相关文档已迁移至 HexSpoon 仓库）
 - 更新日志：见 [CHANGELOG.md](./CHANGELOG.md)
 - 贡献指南：见 [CONTRIBUTING.md](./CONTRIBUTING.md)
 

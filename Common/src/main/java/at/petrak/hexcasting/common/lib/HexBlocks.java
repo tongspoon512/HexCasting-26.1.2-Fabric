@@ -51,7 +51,10 @@ public class HexBlocks {
     public static void registerBlockItems(BiConsumer<Item, Identifier> r) {
         for (var e : BLOCK_ITEMS.entrySet()) {
             // 26.1 requires item ids to be known when the Item is constructed.
-            var props = e.getValue().getSecond().setId(ResourceKey.create(Registries.ITEM, e.getKey()));
+            // 26.1 的 BlockItem 不再自动套用 block. 描述键前缀，不显式声明会退回 item.<ns>.<id> 导致物品名缺失。
+            var props = e.getValue().getSecond()
+                .setId(ResourceKey.create(Registries.ITEM, e.getKey()))
+                .useBlockDescriptionPrefix();
             r.accept(new BlockItem(e.getValue().getFirst(), props), e.getKey());
         }
     }

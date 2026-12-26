@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Fixed
+
+- 修复 69 个物品/方块在 JEI 与物品栏中只显示注册名、没有本地化名称的问题（如板岩砖、紫水晶砖、启迪原木与各色启迪原木、阿卡夏书架/记录/桥接块、淬灵晶砖、染料染色剂与 pride 染色剂）：语言文件中的键名误写为带 `_.` 的形式（如 `block.hexcasting.edified_.log`、`item.hexcasting.dye_colorizer_.white`），已统一更正为真实描述键（`block.hexcasting.edified_log`、`item.hexcasting.dye_colorizer_white`），同步修正全部 13 个语言文件。
+- 修复所有方块物品（板岩、紫水晶、淬灵晶、启迪木、阿卡夏系列等）在 JEI 中仍只显示注册键名（`item.hexcasting.xxx`）的问题：26.1 的 `BlockItem` 不再自动套用 `block.` 描述键前缀，改为在 `HexBlocks.registerBlockItems` 构造方块物品时显式调用 `Item.Properties.useBlockDescriptionPrefix()`。
+
+### Changed
+
+- HexParse 相关文档（`hexparse/` 目录）已迁移至 HexSpoon 仓库维护，README 中的相关链接同步指向 HexSpoon 仓库。
+
 ## `0.11.4-122013` - 2026-12-20
 
 ### Fixed

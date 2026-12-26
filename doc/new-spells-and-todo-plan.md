@@ -390,7 +390,7 @@ iota 体系中没有“粒子类型”，因此用 MoreIotas 的 `StringIota` �
 | A | `ParticleSpec`、生成粒子、生成贝塞尔粒子、方块下落 | 三个法术能构建、进实例验证；粒子可见、方块能下落且不复制 |
 | B | `LifeEffectField`、繁殖、成长、兴奋 | 动物能进入恋爱、幼崽能加速成长、悦灵能跳舞并在到期后停止 |
 | C | `SleepAIField`、长眠 | 能在床上睡到日出/月出；半径内怪物 AI 暂停并在醒来后恢复 |
-| D | 教程书、中英文案、`hexparse/图案id速查表.md`、`CHANGELOG.md` | 书页能打开、图案名正确、速查表与实现一致 |
+| D | 教程书、中英文案、`hexspoon/hexparse/图案id速查表.md`、`CHANGELOG.md` | 书页能打开、图案名正确、速查表与实现一致 |
 
 每阶段沿用现有流程：改代码/资源 → `./gradlew build -x test --offline -q` → 复制 jar 到实例 `mods` → 用户实测 → 提交 → 打 tag → 推送 → 发布 build。
 
@@ -440,7 +440,7 @@ iota 体系中没有“粒子类型”，因此用 MoreIotas 的 `StringIota` �
 - **NoAI 持久化**：必须在 `SERVER_STOPPING` 恢复；只恢复由本法术设置的生物，避免覆盖原本的 NoAI 状态。
 - **全服时间**：模式 1 会推进主世界时钟，多人服务器需要教程书明确说明；不要在下界/末地执行。
 - **悦灵舞蹈重置**：`Allay` 每 tick 检查点唱机，`setDancing(true)` 可能被自动复位，必须由状态场持续维持。
-- **图案冲突**：`PatternRegistryManifest` 对相同角度序列只记录 warn 并覆盖；新增图案后必须看启动日志，并在 `hexparse/图案id速查表.md` 中登记。
+- **图案冲突**：`PatternRegistryManifest` 对相同角度序列只记录 warn 并覆盖；新增图案后必须看启动日志，并在 `hexspoon/hexparse/图案id速查表.md` 中登记。
 - **存档与退出**：所有新状态场只改内存，不写方块、不写持久化数据；退出前恢复，避免重演“释放后无法保存退出”的问题。
 
 ## 14. 待确认

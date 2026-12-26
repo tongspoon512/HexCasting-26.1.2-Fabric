@@ -168,7 +168,7 @@ Implementation:
 - [IotaCode.kt](Common/src/main/java/at/petrak/hexcasting/common/lib/hexparse/IotaCode.kt): tokenizing, parsing, reverse output, number/mask pattern angle algorithms
 - [MsgPullClipboardS2C.java](Common/src/main/java/at/petrak/hexcasting/common/msgs/MsgPullClipboardS2C.java) / [MsgPushClipboardC2S.java](Common/src/main/java/at/petrak/hexcasting/common/msgs/MsgPushClipboardC2S.java): clipboard round-trips
 
-Example spell docs: [hexparse/连锁挖掘.md](hexparse/连锁挖掘.md) covers 3×3 planes, 3×3×3 cubes, straight drilling, and "same-ore + self-reference (quine)" chain mining.
+Example spell docs: [hexparse/连锁挖掘.md](https://github.com/tongspoon512/hexspoon/blob/main/hexparse/连锁挖掘.md) covers 3×3 planes, 3×3×3 cubes, straight drilling, and "same-ore + self-reference (quine)" chain mining.
 
 ### 8. Scrying Lens Assembly (`hexcasting:lens_assembly`)
 
@@ -356,7 +356,7 @@ NeoForge/  Platform implementation: entrypoint, registries, networking, capabili
            └─ ram/talia/moreiotas/neoforge/, miyucomics/hexcassettes/, gay/object/hexdebug/  addon platform sides
 Forge/     Old 1.20.1 platform, removed; only Fabric and NeoForge are maintained
 doc/       Original docs source
-hexparse/  HexParse text spell docs and the project architecture table
+hexparse/  HexParse text spell docs and the project architecture table (moved to the HexSpoon repository)
 ```
 
 ## 26.1 porting notes
@@ -395,8 +395,8 @@ The main gaps that were bridged, for future maintenance:
 
 - Original online manual: https://hexcasting.hexxy.media/
 - HexDebug online manual: https://hexdebug.hexxy.media/
-- HexParse spell examples: [hexparse/连锁挖掘.md](hexparse/连锁挖掘.md)
-- Project architecture and source map: [hexparse/项目架构表.md](hexparse/项目架构表.md)
+- HexParse spell examples: [hexparse/连锁挖掘.md](https://github.com/tongspoon512/hexspoon/blob/main/hexparse/连锁挖掘.md)
+- Project architecture and source map: [hexparse/项目架构表.md](https://github.com/tongspoon512/hexspoon/blob/main/hexparse/项目架构表.md)
 - Changelog: see [CHANGELOG.md](./CHANGELOG.md)
 - Contributing: see [CONTRIBUTING.md](./CONTRIBUTING.md)
 
