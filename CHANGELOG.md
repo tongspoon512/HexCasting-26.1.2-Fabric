@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## `0.11.4-123121` - 2026-12-31
+
+### Fixed
+
+- 删除拆分至 HexSpoon 时遗留的重复进度文件 `data/hexcasting/advancement/shinjuku_showdown.json`：该进度的授予逻辑已迁至 HexSpoon（`hexspoon:shinjuku_showdown`），本体遗留文件引用的 `advancement.hexcasting:shinjuku_showdown(.desc)` 翻译键在语言文件中不存在，会在进度界面显示为原始翻译键。
+
+## `0.11.4-122616` - 2026-12-26
 
 ### Fixed
 
